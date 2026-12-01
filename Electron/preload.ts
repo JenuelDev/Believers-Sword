@@ -224,6 +224,9 @@ contextBridge.exposeInMainWorld('browserWindow', {
     getBibleQuestionPage: (args: { search: string; category: string; offset: number; limit: number }) =>
         ipcRenderer.invoke('bibleQuestions:page', args),
     getBibleQuestionAnswers: (questionId: number) => ipcRenderer.invoke('bibleQuestions:answers', questionId),
+    getInstalledBibleQuestionVersion: () => ipcRenderer.invoke('bibleQuestions:version'),
+    installBibleQuestions: (release: import('./Grow/bibleQuestionLibrary').BibleQuestionRelease, bytes: Uint8Array) =>
+        ipcRenderer.invoke('bibleQuestions:install', release, bytes),
     openBibleQuestionWindow: (question: { id: number; question: string; category: string; answer_count: number }) =>
         ipcRenderer.invoke('bibleQuestions:openWindow', question),
 

@@ -1,9 +1,12 @@
 // Shapes returned by the Electron `bibleQuestions:*` handlers
 // (Electron/Grow/bibleQuestionsQueries.ts) plus small display helpers.
 
-/** Shown behind the Preview badge until the library has been fully reviewed (same text as mobile). */
-export const BIBLE_QUESTIONS_PREVIEW_NOTE = 'Bible Questions is a preview. Answers are still being reviewed and may '
-    + 'contain mistakes, so check them against Scripture.';
+export interface BibleQuestionRelease {
+    schema_version: number;
+    version: number;
+    size: number;
+    sha256: string;
+}
 
 export interface BibleQuestionSummary {
     id: number;

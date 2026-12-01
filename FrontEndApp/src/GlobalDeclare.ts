@@ -26,6 +26,9 @@ declare global {
                 Promise<import('./Views/Grow/BibleQuestions/bibleQuestions').BibleQuestionPage>;
             getBibleQuestionAnswers: (questionId: number) =>
                 Promise<import('./Views/Grow/BibleQuestions/bibleQuestions').BibleAnswer[]>;
+            getInstalledBibleQuestionVersion?: () => Promise<number>;
+            installBibleQuestions?: (release: import('./Views/Grow/BibleQuestions/bibleQuestions').BibleQuestionRelease, bytes: Uint8Array) =>
+                Promise<number>;
             /** Desktop only: opens (or focuses) the question in its own window. */
             openBibleQuestionWindow: (question: import('./Views/Grow/BibleQuestions/bibleQuestions').BibleQuestionSummary) =>
                 Promise<void>;

@@ -3,8 +3,8 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NButton, NInput, NSpin } from 'naive-ui';
 import { Icon } from '@iconify/vue';
 import { createBibleQuestionList } from './useBibleQuestionList';
-import { BIBLE_QUESTIONS_PREVIEW_NOTE, countLabel, highlightSegments, type BibleQuestionSummary } from './bibleQuestions';
-import PreviewBadge from '../../../components/PreviewBadge.vue';
+import { countLabel, highlightSegments, type BibleQuestionRelease, type BibleQuestionSummary } from './bibleQuestions';
+import { checkBibleQuestionUpdate, downloadBibleQuestionUpdate } from './bibleQuestionUpdates';
 import BibleQuestionDetailModal from './BibleQuestionDetailModal.vue';
 
 const emit = defineEmits<{ (event: 'back'): void }>();
@@ -15,6 +15,14 @@ const query = ref('');
 const categories = ref<string[]>([]);
 const selected = ref<BibleQuestionSummary | null>(null);
 const scroller = ref<HTMLElement>();
+const canUpdate = window.isElectron && Boolean(
+    window.browserWindow.getInstalledBibleQuestionVersion && window.browserWindow.installBibleQuestions,
+);
+const update = ref<BibleQuestionRelease | null>(null);
+const checking = ref(false);
+const downloading = ref(false);
+const updateNotice = ref('');
+let disposed = false;
 
 const summary = computed(() => {
     if (loading.value && !questions.value.length) return 'Searching the library...';
@@ -58,16 +66,58 @@ function loadNearEnd() {
 // After each page renders, keep loading until a tall window is filled.
 watch(questions, () => nextTick(loadNearEnd));
 
-onMounted(async () => {
-    void list.reset();
+async function loadCategories() {
     try {
-        categories.value = await window.browserWindow.getBibleQuestionCategories();
+        const result = await window.browserWindow.getBibleQuestionCategories();
+        if (!disposed) categories.value = result;
     } catch {
         // Category filters are optional; the list still works without them.
     }
+}
+
+async function checkForUpdates(announce = false) {
+    if (checking.value || downloading.value) return;
+    checking.value = true;
+    updateNotice.value = '';
+    try {
+        const release = await checkBibleQuestionUpdate();
+        if (disposed) return;
+        update.value = release;
+        if (announce && !release) updateNotice.value = 'No update available.';
+    } catch {
+        if (announce && !disposed) updateNotice.value = 'Could not check for updates. Try again.';
+    } finally {
+        checking.value = false;
+    }
+}
+
+async function installUpdate() {
+    if (!update.value || checking.value || downloading.value) return;
+    downloading.value = true;
+    updateNotice.value = '';
+    try {
+        await downloadBibleQuestionUpdate(update.value);
+        if (disposed) return;
+        update.value = null;
+        await loadCategories();
+        if (disposed) return;
+        toTop();
+        await list.reset({ category: categories.value.includes(category.value) ? category.value : '' });
+        if (!disposed) updateNotice.value = 'Bible Questions updated.';
+    } catch {
+        if (!disposed) updateNotice.value = 'Could not download the update. Try again.';
+    } finally {
+        downloading.value = false;
+    }
+}
+
+onMounted(() => {
+    void list.reset();
+    void loadCategories();
+    if (canUpdate) void checkForUpdates();
 });
 
-onBeforeUnmount(() => list.dispose());
+onBeforeUnmount(() => { disposed = true; list.dispose(); });
 </script>
 
 <template>
@@ -75,11 +125,26 @@ onBeforeUnmount(() => list.dispose());
         <div class="questions-top">
             <header class="flex items-center gap-3 flex-wrap">
                 <NButton quaternary @click="emit('back')"><Icon icon="mdi:arrow-left" /> Grow</NButton>
-                <h1 class="text-xl font-bold flex-1 flex items-center gap-2">
-                    Bible Questions
-                    <PreviewBadge :message="BIBLE_QUESTIONS_PREVIEW_NOTE" />
-                </h1>
+                <h1 class="text-xl font-bold flex-1">Bible Questions</h1>
+                <NButton
+                    v-if="canUpdate"
+                    quaternary
+                    size="small"
+                    :loading="checking"
+                    :disabled="downloading"
+                    @click="checkForUpdates(true)"
+                >
+                    <template #icon><Icon icon="mdi:refresh" /></template>
+                    Check for updates
+                </NButton>
             </header>
+            <div v-if="update || updateNotice" class="questions-update">
+                <NButton v-if="update" size="small" type="primary" :loading="downloading" :disabled="checking" @click="installUpdate">
+                    <template #icon><Icon icon="mdi:download-outline" /></template>
+                    Download update
+                </NButton>
+                <p v-if="updateNotice" class="questions-summary" role="status">{{ updateNotice }}</p>
+            </div>
             <NInput
                 :value="query"
                 placeholder="Search questions"
@@ -158,6 +223,7 @@ onBeforeUnmount(() => list.dispose());
 .cat-pill.active { background: color-mix(in srgb, var(--primary-color, #6f84ff) 20%, transparent); border-color: color-mix(in srgb, var(--primary-color, #6f84ff) 60%, transparent); color: var(--primary-color, #6f84ff); }
 .cat-pill:focus-visible { outline: 2px solid var(--primary-color, #6f84ff); outline-offset: 2px; }
 .questions-summary { font-size: 13px; color: var(--theme-text-soft); }
+.questions-update { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .questions-scroll { flex: 1; min-height: 0; overflow-y: auto; }
 .questions-list { width: 100%; max-width: 800px; margin: 0 auto; padding: 4px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
 .question-card { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 14px 14px 16px; border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-bg-soft, rgba(127,127,127,0.04)); color: var(--theme-text); font: inherit; text-align: left; cursor: pointer; transition: background 0.15s, border-color 0.15s; }

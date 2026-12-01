@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { NButton, NSpin } from 'naive-ui';
 import { Icon } from '@iconify/vue';
-import { answerLabel, countLabel, referenceHost, type BibleAnswer, type BibleQuestionSummary } from './bibleQuestions';
+import { answerLabel, referenceHost, type BibleAnswer, type BibleQuestionSummary } from './bibleQuestions';
 import { answerHtml, isSafeLink } from './answerHtml';
 import { bibleBooks } from '../../../util/books';
 import SESSION from '../../../util/session';
@@ -15,7 +15,7 @@ import { createBiblePassageParser } from '../../../util/biblePassageReference';
 import { createBiblePassagePreview } from '../../../components/BiblePassage/biblePassagePreview';
 import BiblePassageModal from '../../../components/BiblePassage/BiblePassageModal.vue';
 
-/** Meta row and ordered answers for one question; shared by the web dialog and the desktop window. */
+/** Ordered answers for one question, shared by the dialog and desktop window. */
 const props = defineProps<{ question: BibleQuestionSummary }>();
 
 const answers = ref<BibleAnswer[]>([]);
@@ -94,12 +94,6 @@ function onBodyClick(event: MouseEvent) {
 
 <template>
     <div class="question-detail">
-        <div class="detail-meta">
-            <span v-if="question.category" class="detail-category">{{ question.category }}</span>
-            <span class="detail-count">
-                <Icon icon="mdi:message-text-outline" /> {{ countLabel(question.answer_count, 'answer') }}
-            </span>
-        </div>
         <div v-if="loading" class="detail-state"><NSpin size="small" /></div>
         <div v-else-if="failed" class="detail-state" role="alert">
             <p>Could not load answers. Please try again.</p>
@@ -142,11 +136,9 @@ function onBodyClick(event: MouseEvent) {
 <style scoped>
 .question-detail { color: var(--theme-text); }
 .question-detail p { margin: 0; }
-.detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--theme-border); }
-.detail-category { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-color, #6f84ff); }
-.detail-count { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--theme-text-soft); }
 .detail-state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 0; color: var(--theme-text-soft); text-align: center; }
-.detail-answer { padding: 24px 0; }
+.detail-answer { padding: 20px 0; }
+.detail-answer:first-child { padding-top: 12px; }
 .detail-answer + .detail-answer { border-top: 1px solid var(--theme-border); }
 .answer-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 0; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--primary-color, #6f84ff); }
 .answer-label::before { content: ''; width: 3px; height: 14px; border-radius: 2px; background: currentColor; }

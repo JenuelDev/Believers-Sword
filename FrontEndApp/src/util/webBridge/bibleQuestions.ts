@@ -8,8 +8,7 @@ type ApiFetch = <T>(path: string, fallback: T, options?: RequestInit) => Promise
 
 /**
  * Browser Bible Questions read the backend's public /api/bible-questions
- * endpoints (the uploaded Questions Manager export); Electron reads the
- * bundled questions.db over IPC instead.
+ * endpoints. Electron reads its downloaded or bundled SQLite library over IPC.
  */
 export function createBibleQuestionBridge(apiFetch: ApiFetch): Pick<Window['browserWindow'],
     'getBibleQuestionCategories' | 'getBibleQuestionPage' | 'getBibleQuestionAnswers'> {

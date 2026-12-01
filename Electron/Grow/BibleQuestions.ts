@@ -1,52 +1,25 @@
 import { app, ipcMain } from 'electron';
-import type { Knex } from 'knex';
-import path from 'path';
-import Log from 'electron-log';
+import path from 'node:path';
+import { BibleQuestionLibrary, type BibleQuestionRelease } from './bibleQuestionLibrary';
 import {
-    assertBibleQuestionsSchema,
     bibleQuestionAnswers,
     bibleQuestionCategories,
     bibleQuestionPage,
-    openBibleQuestionsDb,
     type BibleQuestionPageArgs,
 } from './bibleQuestionsQueries';
 
-/**
- * The Questions Manager exports straight into contents/grow/questions, which
- * electron-builder ships as the `questions` extra resource. The app only reads
- * it, so it is opened read-only in place: an app update brings new content.
- */
-function databasePath(): string {
-    return app.isPackaged
+export function BibleQuestionsEvents(): void {
+    const bundled = app.isPackaged
         ? path.join(process.resourcesPath, 'questions', 'questions.db')
         : path.resolve('contents', 'grow', 'questions', 'questions.db');
-}
+    const library = new BibleQuestionLibrary(bundled, path.join(app.getPath('userData'), 'bible-questions'));
 
-let opening: Promise<Knex> | null = null;
-
-function database(): Promise<Knex> {
-    opening ??= (async () => {
-        const db = openBibleQuestionsDb(databasePath());
-        try {
-            await assertBibleQuestionsSchema(db);
-            return db;
-        } catch (error) {
-            await db.destroy();
-            throw error;
-        }
-    })().catch(error => {
-        // Let the next request retry instead of caching the failure.
-        opening = null;
-        Log.error('Bible Questions database unavailable:', error);
-        throw error;
-    });
-    return opening;
-}
-
-export function BibleQuestionsEvents(): void {
-    ipcMain.handle('bibleQuestions:categories', async () => bibleQuestionCategories(await database()));
-    ipcMain.handle('bibleQuestions:page', async (_event, args: BibleQuestionPageArgs) =>
-        bibleQuestionPage(await database(), args ?? {}));
-    ipcMain.handle('bibleQuestions:answers', async (_event, questionId: number) =>
-        bibleQuestionAnswers(await database(), questionId));
+    ipcMain.handle('bibleQuestions:categories', () => library.read(bibleQuestionCategories));
+    ipcMain.handle('bibleQuestions:page', (_event, args: BibleQuestionPageArgs) =>
+        library.read(db => bibleQuestionPage(db, args ?? {})));
+    ipcMain.handle('bibleQuestions:answers', (_event, questionId: number) =>
+        library.read(db => bibleQuestionAnswers(db, questionId)));
+    ipcMain.handle('bibleQuestions:version', () => library.version());
+    ipcMain.handle('bibleQuestions:install', (_event, release: BibleQuestionRelease, bytes: Uint8Array) =>
+        library.install(release, bytes));
 }
