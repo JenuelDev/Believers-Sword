@@ -42,6 +42,7 @@
     "manage:default:linux": "cd scripts/manage-defaults && ./venv/bin/python admin.py"
   },
   "build": {
+    "afterPack": "scripts/build-store-updater.cjs",
     "appId": "com.official-believers-sword-local-dev.app",
     "productName": "Believers Sword Local Dev",
     "copyright": "Copyright © 2022 ${author}",

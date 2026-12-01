@@ -213,6 +213,11 @@ declare global {
                 message?: string;
             }>;
             installUpdate: () => Promise<void>;
+            installStoreUpdate: () => Promise<{
+                success: boolean;
+                status?: 'installed' | 'no-update' | 'canceled';
+                error?: string;
+            }>;
             downloadUpdate: () => Promise<void>;
             openStoreUpdates: () => Promise<{ success: boolean; error?: string }>;
             onWindowMaximized: (cb: (isMaximized: boolean) => void) => void;

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { NLayoutFooter, NProgress, NButton, NIcon, NTag } from 'naive-ui';
+import { NLayoutFooter, NModal, NProgress, NButton, NIcon, NTag } from 'naive-ui';
 import { onBeforeMount, onMounted, ref } from 'vue';
 import { useMainStore } from '../../store/main';
 import { useNetwork } from '@vueuse/core';
@@ -12,6 +12,7 @@ import { useSettingStore } from '../../store/settingStore';
 import { useTTSStore } from '../../store/ttsStore';
 import { usePiperTTSStore } from '../../store/piperTTSStore';
 import { useThemeStore } from '../../store/theme';
+import { useMicrosoftStoreUpdates } from '../../store/microsoftStoreUpdates';
 import TTSFooterPlayer from '../TTS/TTSFooterPlayer.vue';
 
 const noteStore = useNoteStore();
@@ -23,6 +24,7 @@ const network = useNetwork();
 const mainStore = useMainStore();
 const menuStore = useMenuStore();
 const settingStore = useSettingStore();
+const storeUpdates = useMicrosoftStoreUpdates();
 const showBetaTag = !window.isElectron;
 
 type UpdateStatus = 'idle' | 'available' | 'downloading' | 'ready';
@@ -40,6 +42,7 @@ onBeforeMount(() => {
 
 onMounted(() => {
     if (window.isElectron) {
+        void storeUpdates.checkOnStartup();
         window.browserWindow.onUpdateAvailable((version: string) => {
             updateVersion.value = version;
             updateStatus.value = 'available';
@@ -119,7 +122,13 @@ function installUpdate() {
         </div>
         <div class="flex items-center w-full max-w-300px justify-end pr-2 gap-2">
             <!-- Update available -->
-            <template v-if="updateStatus === 'available'">
+            <NButton v-if="storeUpdates.status === 'available'" size="tiny" type="primary" @click="storeUpdates.showPrompt = true">
+                Update available
+            </NButton>
+            <span v-else-if="storeUpdates.status === 'installing'" class="text-size-10px opacity-70 whitespace-nowrap">
+                Updating through Microsoft Store
+            </span>
+            <template v-else-if="updateStatus === 'available'">
                 <NButton size="tiny" type="primary" @click="startDownload">
                     Update v{{ updateVersion }}
                 </NButton>
@@ -140,7 +149,31 @@ function installUpdate() {
                 </NButton>
             </template>
 
-            <div v-if="updateStatus === 'idle'">{{ selectedFaceForToday }}</div>
+            <div v-else>{{ selectedFaceForToday }}</div>
         </div>
+        <NModal
+            v-model:show="storeUpdates.showPrompt"
+            preset="card"
+            title="Update available"
+            aria-label="Update available"
+            style="width: min(440px, 92vw)"
+        >
+            <p>A Believers Sword update is available through Microsoft Store.</p>
+            <p v-if="storeUpdates.status === 'installing'" class="mt-2" role="status">
+                Follow the Microsoft Store prompts to finish updating.
+            </p>
+            <p v-if="storeUpdates.error" class="mt-2 text-sm text-red-400" role="alert">{{ storeUpdates.error }}</p>
+            <template #footer>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <NButton secondary @click="storeUpdates.showPrompt = false">Later</NButton>
+                    <NButton v-if="storeUpdates.error" secondary @click="storeUpdates.openStore()">
+                        Open Microsoft Store
+                    </NButton>
+                    <NButton type="primary" :loading="storeUpdates.status === 'installing'" @click="storeUpdates.install()">
+                        Download and install
+                    </NButton>
+                </div>
+            </template>
+        </NModal>
     </NLayoutFooter>
 </template>

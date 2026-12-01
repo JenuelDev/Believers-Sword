@@ -290,6 +290,7 @@ const stub: Window['browserWindow'] = {
         message: 'Updates are managed by your browser on the web.',
     }),
     installUpdate: async () => { /* no-op */ },
+    installStoreUpdate: async () => ({ success: false, error: 'Microsoft Store updates are available in the Windows app.' }),
     downloadUpdate: async () => { /* no-op */ },
     openStoreUpdates: async () => ({ success: false, error: 'Not available on web' }),
     onUpdateAvailable: () => { /* no-op */ },

@@ -153,6 +153,7 @@ contextBridge.exposeInMainWorld('browserWindow', {
     getUpdateConfig: () => ipcRenderer.invoke('get-update-config'),
     checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
     installUpdate: () => ipcRenderer.invoke('install-update'),
+    installStoreUpdate: () => ipcRenderer.invoke('install-store-update'),
     downloadUpdate: () => ipcRenderer.invoke('download-update'),
     openStoreUpdates: () => ipcRenderer.invoke('open-store-updates'),
     onWindowMaximized: (cb: (isMaximized: boolean) => void) => {

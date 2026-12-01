@@ -133,9 +133,18 @@ yarn app:build
 
 ### Build Microsoft Store package
 
+Use a Windows build machine with CMake, Visual Studio C++ tools and a Windows SDK
+that includes the C++/WinRT headers. The APPX packaging hook builds the Store
+update helper for the package architecture.
+
 ```bash
 yarn app:build:msix
 ```
+
+To verify the Store flow, install that build through a Partner Center flight,
+then publish a higher-version flight package to the same test account. On the
+older build, go to **Settings > General > Updates** and choose **Check for
+Updates**, then **Download and install** and follow the Store prompt.
 
 ## Support
 

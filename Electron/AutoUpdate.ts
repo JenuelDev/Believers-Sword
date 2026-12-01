@@ -3,6 +3,7 @@ import { autoUpdater, UpdateInfo } from 'electron-updater';
 import Log from 'electron-log';
 import { saveWindowState } from './util/window';
 import { isBeta } from './config';
+import { hasMicrosoftStoreUpdater, runMicrosoftStoreUpdate } from './MicrosoftStoreUpdater';
 
 let errorAlreadyShown = false;
 
@@ -41,8 +42,8 @@ const getUpdateConfig = (): UpdateConfig => {
     if (provider === 'microsoft-store') {
         return {
             provider,
-            canCheckForUpdates: false,
-            message: 'This installation is managed by Microsoft Store. Publish a new Store submission with a higher version, then users receive the update through Store.',
+            canCheckForUpdates: hasMicrosoftStoreUpdater(),
+            message: 'Microsoft Store manages app updates for this installation.',
         };
     }
 
@@ -65,6 +66,18 @@ export default (mainWindow: BrowserWindow) => {
     const updateConfig = getUpdateConfig();
 
     registerHandler('get-update-config', async () => updateConfig);
+    registerHandler('install-store-update', async () => {
+        if (getUpdateProvider() !== 'microsoft-store') {
+            return { success: false, error: 'This installation is not managed by Microsoft Store.' };
+        }
+        try {
+            saveWindowState();
+            const status = await runMicrosoftStoreUpdate('install');
+            return { success: true, status };
+        } catch (error) {
+            return { success: false, error: error instanceof Error ? error.message : 'Could not install the update.' };
+        }
+    });
     registerHandler('open-store-updates', async () => {
         if (getUpdateProvider() !== 'microsoft-store') {
             return { success: false, error: 'Microsoft Store updates are only available for Store installations.' };
@@ -132,10 +145,22 @@ export default (mainWindow: BrowserWindow) => {
         });
     } else {
         registerHandler('check-for-updates', async () => {
+            if (updateConfig.provider === 'microsoft-store') {
+                try {
+                    const result = await runMicrosoftStoreUpdate('check');
+                    return { success: true, updateAvailable: result === 'available', provider: updateConfig.provider };
+                } catch (error) {
+                    return {
+                        success: false,
+                        error: error instanceof Error ? error.message : 'Could not check for updates.',
+                        provider: updateConfig.provider,
+                    };
+                }
+            }
             return {
-                success: updateConfig.provider === 'microsoft-store',
+                success: false,
                 updateAvailable: false,
-                error: updateConfig.provider === 'microsoft-store' ? undefined : updateConfig.message,
+                error: updateConfig.message,
                 provider: updateConfig.provider,
                 message: updateConfig.message,
             };

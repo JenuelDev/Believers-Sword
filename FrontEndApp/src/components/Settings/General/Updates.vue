@@ -3,21 +3,25 @@ import { NButton, NTag, NProgress } from 'naive-ui';
 import { ref, onMounted } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useThemeStore } from '../../../store/theme';
+import { useMicrosoftStoreUpdates } from '../../../store/microsoftStoreUpdates';
 
 type Status = 'idle' | 'checking' | 'available' | 'downloading' | 'ready' | 'up-to-date' | 'error';
 type UpdateProvider = 'electron-updater' | 'microsoft-store' | 'unavailable';
 
 const themeStore = useThemeStore();
+const storeUpdates = useMicrosoftStoreUpdates();
 const status = ref<Status>('idle');
 const errorMsg = ref('');
 const downloadPercent = ref(0);
 const updateProvider = ref<UpdateProvider>('unavailable');
 const providerMessage = ref('');
+const canCheckForUpdates = ref(false);
 
 onMounted(async () => {
     const updateConfig = await window.browserWindow.getUpdateConfig();
     updateProvider.value = updateConfig.provider;
     providerMessage.value = updateConfig.message;
+    canCheckForUpdates.value = updateConfig.canCheckForUpdates;
 
     if (updateConfig.provider !== 'electron-updater') {
         return;
@@ -64,9 +68,6 @@ function installUpdate() {
     window.browserWindow.installUpdate();
 }
 
-function openStoreUpdates() {
-    window.browserWindow.openStoreUpdates();
-}
 </script>
 
 <template>
@@ -76,11 +77,37 @@ function openStoreUpdates() {
             v-if="updateProvider === 'microsoft-store'"
             class="flex items-center gap-3 flex-wrap"
         >
-            <NButton size="small" secondary @click="openStoreUpdates">
+            <NButton
+                v-if="canCheckForUpdates"
+                size="small"
+                secondary
+                :loading="storeUpdates.status === 'checking'"
+                :disabled="storeUpdates.status === 'installing' || storeUpdates.status === 'installed'"
+                @click="storeUpdates.check()"
+            >
+                <template #icon><Icon icon="mdi:refresh" /></template>
+                {{ $t('Check for Updates') }}
+            </NButton>
+            <NButton
+                v-if="storeUpdates.status === 'available' || storeUpdates.status === 'installing'"
+                size="small"
+                type="primary"
+                :loading="storeUpdates.status === 'installing'"
+                @click="storeUpdates.install()"
+            >
+                <template #icon><Icon icon="mdi:download" /></template>
+                Download and install
+            </NButton>
+            <NButton size="small" secondary :disabled="storeUpdates.status === 'installing'" @click="storeUpdates.openStore()">
                 <template #icon><Icon icon="mdi:microsoft-windows" /></template>
                 Open Microsoft Store
             </NButton>
-            <NTag type="info" size="small">Managed by Microsoft Store</NTag>
+            <NTag v-if="storeUpdates.status === 'up-to-date'" type="success" size="small">No update available</NTag>
+            <NTag v-else-if="storeUpdates.status === 'installed'" type="success" size="small">Update installed</NTag>
+            <p v-if="storeUpdates.status === 'installing'" class="w-full text-xs opacity-70" role="status">
+                Follow the Microsoft Store prompts to finish updating.
+            </p>
+            <p v-if="storeUpdates.error" class="w-full text-xs text-red-400" role="alert">{{ storeUpdates.error }}</p>
         </div>
 
         <div
