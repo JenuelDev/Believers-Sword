@@ -47,6 +47,7 @@ export const useStreakProgressStore = defineStore('streakProgress', () => {
     });
     let generation = 0;
     let syncing: number | null = null;
+    let running: Promise<void> = Promise.resolve();
     let pendingVisit: string | null = null;
     let migration: Promise<void> | null = null;
 
@@ -108,7 +109,14 @@ export const useStreakProgressStore = defineStore('streakProgress', () => {
         if (event.key === prefix + owner.value) revision.value++;
     }
 
-    async function sync() {
+    /** Sends pending days, then pulls. A call while a sync runs waits for that sync. */
+    function sync(): Promise<void> {
+        if (syncing !== null && syncing === generation) return running;
+        running = pushAndPull();
+        return running;
+    }
+
+    async function pushAndPull() {
         const account = owner.value;
         const token = auth.token;
         const session = generation;

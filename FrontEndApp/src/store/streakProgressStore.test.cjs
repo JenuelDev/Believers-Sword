@@ -33,7 +33,7 @@ function fixture({ token = null, user = null, legacy = null } = {}) {
         isElectron: true,
         browserWindow: { getPrayerDays: () => legacy ?? Promise.resolve([]), getDevotionDays: async () => [] },
     };
-    const server = { offline: false };
+    const server = { offline: false, hold: null };
     const empty = { days: { app_open: [], prayer: [], devotion: [] }, prayer_seconds: {} };
     const axios = {
         post: async () => {
@@ -41,6 +41,7 @@ function fixture({ token = null, user = null, legacy = null } = {}) {
             return { data: {} };
         },
         get: async () => {
+            if (server.hold) await server.hold;
             if (server.offline) throw new Error('Network Error');
             return { data: empty };
         },
@@ -92,4 +93,21 @@ test('a signed-in owner is loaded at once', async () => {
     const f = fixture({ token: 't1', user: { id: 1 } });
     await settle();
     assert.equal(f.store.loaded, true);
+});
+
+test('a sync called while one runs waits for that sync', async () => {
+    const f = fixture({ token: 't1', user: { id: 1 } });
+    await settle();
+    let release;
+    f.server.hold = new Promise((resolve) => { release = resolve; });
+    const first = f.store.sync();
+    let waited = false;
+    const second = f.store.sync().then(() => { waited = true; });
+    await settle();
+    assert.equal(waited, false, 'returned before the running sync');
+
+    release();
+    await Promise.all([first, second]);
+    assert.equal(waited, true);
+    assert.equal(f.store.pulled, true);
 });

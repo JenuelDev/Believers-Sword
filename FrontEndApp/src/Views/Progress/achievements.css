@@ -171,3 +171,33 @@ body.dark .mission-hero .milestone-progress { background: #332a45; color: #f5f1f
 .picture-card progress::-webkit-progress-value { background: var(--milestone-fill); border-radius: 1rem; }
 .picture-card progress::-moz-progress-bar { background: var(--milestone-fill); border-radius: 1rem; }
 .picture-card[data-mobile-only] .picture-card-top svg { color: #fff; }
+
+/* Hall of Fame: ranked rows, gold/silver/bronze for the top three, and your own card pinned to the bottom. */
+.fame { display: grid; gap: .75rem; width: min(100%, 42rem); margin: 0 auto; }
+.fame-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.fame-heading .achievement-section-heading { margin-bottom: .2rem !important; }
+.fame-heading .achievement-back { flex: none; }
+.fame-heading .achievement-back:disabled { opacity: .5; cursor: progress; }
+.fame-heading svg { width: 1.2rem; height: 1.2rem; }
+.fame-note, .fame-name small { font-size: .85rem; opacity: .75; }
+.fame-error { color: #d03050; font-size: .85rem; }
+.fame-list { display: grid; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.fame-row { display: flex; align-items: center; gap: .75rem; padding: .45rem .25rem; border-bottom: 1px solid var(--achievement-border); }
+.fame-rank { display: grid; place-items: center; flex: none; min-width: 2rem; height: 2rem; padding: 0 .4rem; box-sizing: border-box; border-radius: 1rem; background: color-mix(in srgb, currentColor 10%, var(--achievement-surface)); font-weight: 700; font-size: .9rem; }
+.fame-rank[data-medal] { color: #17101e; }
+.fame-rank[data-medal="gold"] { background: #d4a017; }
+.fame-rank[data-medal="silver"] { background: #a8a9ad; }
+.fame-rank[data-medal="bronze"] { background: #cd7f32; }
+.fame-avatar { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, currentColor 10%, var(--achievement-surface)); }
+.fame-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.fame-avatar svg { width: 1.3rem; opacity: .7; }
+.fame-name { display: grid; flex: 1; min-width: 0; }
+.fame-name strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fame-days { flex: none; white-space: nowrap; }
+.fame-you { position: sticky; bottom: .5rem; display: grid; gap: .35rem; padding: .7rem .9rem; border: 1px solid var(--achievement-border); border-radius: 1rem; background: color-mix(in srgb, var(--achievement-purple) 12%, var(--achievement-surface)); box-shadow: 0 .4rem 1.25rem #40335620; }
+button.fame-you { display: flex; align-items: center; gap: .6rem; width: 100%; text-align: start; }
+button.fame-you strong { flex: 1; }
+button.fame-you:hover { background: color-mix(in srgb, var(--achievement-purple) 20%, var(--achievement-surface)); }
+button.fame-you svg { flex: none; width: 1.2rem; }
+.fame-you-row { display: flex; align-items: center; gap: .75rem; }
+.fame-hide { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .9rem; }

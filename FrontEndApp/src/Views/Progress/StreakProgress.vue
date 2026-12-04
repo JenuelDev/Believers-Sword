@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { NModal, NSpin } from 'naive-ui';
-import { ArrowLeft24Regular, BookStar24Regular, ChevronRight24Regular, Flag24Regular, CloudOff24Regular, Person24Regular } from '@vicons/fluent';
+import { ArrowLeft24Regular, BookStar24Regular, ChevronRight24Regular, Flag24Regular, CloudOff24Regular, Person24Regular, Trophy24Regular } from '@vicons/fluent';
 import { useI18n } from 'vue-i18n';
 import { useStreakProgressStore } from '../../store/streakProgressStore';
 import { useAchievementStore } from '../../store/achievementStore';
@@ -20,6 +20,7 @@ import MilestoneShelf from './MilestoneShelf.vue';
 import { discoverBadges } from './discover';
 import DiscoverShelf from './DiscoverShelf.vue';
 import NewBadgeDialog from './NewBadgeDialog.vue';
+import HallOfFame from './HallOfFame.vue';
 import type { EarnedBadge } from './badgeInbox';
 import { canCelebrate, snapshotUnseen } from './newBadgeSteps';
 import { useAchievementInboxStore } from '../../store/achievementInboxStore';
@@ -68,7 +69,7 @@ function retrySync() {
 const router = useRouter();
 const route = useRoute();
 const filter = ref<StreakKind | 'milestones' | 'discover' | null>(null);
-const section = ref<'badges' | 'missions'>('badges');
+const section = ref<'badges' | 'missions' | 'fame'>('badges');
 const contentScroll = ref<HTMLElement | null>(null);
 const selectedBadge = ref<{ kind: StreakKind; badge: Badge } | null>(null);
 const missions = computed(() => kinds.map((kind) =>
@@ -111,7 +112,7 @@ function closeCelebration() {
     celebration.value = null;
 }
 
-function selectSection(value: 'badges' | 'missions') {
+function selectSection(value: 'badges' | 'missions' | 'fame') {
     if (section.value === value) return;
     section.value = value;
     contentScroll.value?.scrollTo(0, 0);
@@ -168,7 +169,7 @@ onUnmounted(() => {
                     <p>{{ t('achievementOffline') }}</p>
                     <button class="achievement-solid-button" type="button" @click="retrySync">{{ t('achievementRetry') }}</button>
                 </div>
-                <button v-if="achievementStore.isGuest" class="achievement-notice achievement-notice-link" type="button"
+                <button v-if="achievementStore.isGuest && section !== 'fame'" class="achievement-notice achievement-notice-link" type="button"
                     @click="router.push({ name: 'Login' })">
                     <Person24Regular aria-hidden="true" />
                     <p>{{ t('achievementSignInToSave') }}</p>
@@ -180,6 +181,7 @@ onUnmounted(() => {
                         @badge="badge => selectedBadge = { kind: missionDetail!.kind, badge }" />
                     <p v-else class="achievement-empty-state">{{ t('achievementLoadError') }}</p>
                 </template>
+                <HallOfFame v-else-if="section === 'fame'" />
                 <template v-else-if="section === 'missions'">
                     <h2 class="achievement-section-heading">{{ t('streakMissions') }}</h2>
                     <div class="achievement-mission-grid">
@@ -220,11 +222,11 @@ onUnmounted(() => {
                     </section>
                 </template>
                 <!-- All shows only earned cards (no shelf until one is earned); the filters and Missions list every card. -->
-                <MilestoneShelf v-if="progress.isReady && !route.query.mission && (section === 'missions' || filter === 'milestones'
+                <MilestoneShelf v-if="progress.isReady && !route.query.mission && section !== 'fame' && (section === 'missions' || filter === 'milestones'
                     || (!filter && (milestonesEarned > 0 || countsFailed)))"
                     :counts="milestoneCounts" :loading="counts === null" :failed="countsFailed"
                     :earned-only="section === 'badges' && !filter" @retry="refreshCounts" />
-                <DiscoverShelf v-if="progress.isReady && !route.query.mission && (section === 'missions' || filter === 'discover'
+                <DiscoverShelf v-if="progress.isReady && !route.query.mission && section !== 'fame' && (section === 'missions' || filter === 'discover'
                     || (!filter && discoverEarned > 0))"
                     :earned="achievementStore.earned" :earned-only="section === 'badges' && !filter" />
             </div>
@@ -235,6 +237,9 @@ onUnmounted(() => {
             </button>
             <button type="button" :aria-pressed="section === 'missions'" @click="selectSection('missions')">
                 <Flag24Regular aria-hidden="true" />{{ t('streakMissions') }}
+            </button>
+            <button type="button" :aria-pressed="section === 'fame'" @click="selectSection('fame')">
+                <Trophy24Regular aria-hidden="true" />{{ t('hallOfFameTab') }}
             </button>
         </nav>
         <NModal :show="badgeDetail !== null" preset="card" :title="badgeDetail ? t('streakBadgeDays', { count: badgeDetail.badge.days }) : ''"
