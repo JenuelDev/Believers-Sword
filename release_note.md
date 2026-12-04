@@ -1,3 +1,3 @@
 ## Updates
-- Fixed Microsoft Store installer
+- Added Mileston
 - Bug Fixes
