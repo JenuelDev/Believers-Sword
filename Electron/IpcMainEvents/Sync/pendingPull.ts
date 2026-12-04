@@ -1,6 +1,6 @@
 const keys: Record<string, string> = {
     bookmarks: 'key', highlights: 'key', clip_notes: 'key', prayer_lists: 'key',
-    sermon_favorites: 'sermon_id', prayer_days: 'day', devotion_days: 'day',
+    sermon_favorites: 'sermon_id',
     ai_conversations: 'conversation_id', fpow_level_progress: 'level_id',
 };
 export const pendingPullTables = [...Object.keys(keys), 'notes'];

@@ -96,3 +96,22 @@ test('reconnect, focus and periodic checks remain pull-only after subscription l
         assert.equal(f.fullSyncs, 0);
     } finally { f.close(); }
 });
+
+test('a finished download counts only for the session it ran in', async () => {
+    const f = fixture({ restored: true });
+    try {
+        f.auth.initAuth();
+        await tick();
+        assert.equal(f.auth.cloudPulled, false);
+        f.auth.markPulled('token');
+        assert.equal(f.auth.cloudPulled, true);
+        assert.equal(f.auth.cloudPulls, 1);
+        f.auth.markPulled('old-session');
+        assert.equal(f.auth.cloudPulled, false);
+        assert.equal(f.auth.cloudPulls, 2);
+        f.auth.markPulled('token');
+        await f.auth.logout();
+        await tick();
+        assert.equal(f.auth.cloudPulled, false);
+    } finally { f.close(); }
+});

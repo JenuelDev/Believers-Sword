@@ -8,10 +8,12 @@ const {ref}=require('vue');
 function fixture() {
     const original={window:global.window,Element:global.Element};
     const hooks=[];
+    const recorded=[];
     const module={exports:{}};
     const source=fs.readFileSync(path.join(__dirname,'useStrongsPopover.ts'),'utf8');
     const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-    new Function('require','module','exports',compiled)(()=>({ref,onUnmounted:fn=>hooks.push(fn)}),module,module.exports);
+    const achievements={useAchievementStore:()=>({record:key=>recorded.push(key)})};
+    new Function('require','module','exports',compiled)(name=>name.endsWith('/achievementStore')?achievements:{ref,onUnmounted:fn=>hooks.push(fn)},module,module.exports);
     class Word {
         constructor(number){this.dataset={strong:String(number)};this.isConnected=true;}
         closest(selector){return selector==='.strongs-word'?this:null;}
@@ -35,7 +37,7 @@ function fixture() {
         Object.assign(e,{button:0,detail:1,clientX:10,clientY:10,...extra});
         return e;
     }
-    return {reader,word,calls,win,Word,event,
+    return {reader,word,calls,recorded,win,Word,event,
         down(extra={},target=word,book=490){const e=event('mousedown',target,extra);reader.handleStrongsMouseDown(e,{book_number:book});return e;},
         move(extra={}){win.dispatchEvent(event('mousemove',word,extra));},
         up(extra={},target=word){win.dispatchEvent(event('mouseup',target,extra));},
@@ -50,7 +52,8 @@ test('a press preserves native selection and only a completed click opens or tog
     const f=fixture();try{
         const down=f.down();assert.equal(down.defaultPrevented,false);assert.equal(down.cancelBubble,true);
         assert.equal(f.calls.length,0);f.up();assert.equal(f.calls.length,0);f.click();
-        assert.deepEqual(f.calls,['G3326']);await Promise.resolve();assert.equal(f.reader.strongsPopover.value.show,true);
+        assert.deepEqual(f.calls,['G3326']);assert.deepEqual(f.recorded,['strongs']);
+        await Promise.resolve();assert.equal(f.reader.strongsPopover.value.show,true);
         f.down();f.up();f.click();assert.equal(f.reader.strongsPopover.value.show,false);
         const other=new f.Word(430);f.down({},other,10);f.up({},other);f.click({},other);
         assert.equal(f.calls.at(-1),'H430');
@@ -70,6 +73,7 @@ test('native ranges, double-clicks and releases on another word do not open defi
         f.down();f.select();f.up();f.click();assert.equal(f.calls.length,0);
         f.down({detail:2});f.up({detail:2});f.click({detail:2});assert.equal(f.calls.length,0);
         f.down();f.up({},new f.Word(430));f.click();assert.equal(f.calls.length,0);
+        assert.deepEqual(f.recorded,[]);
     }finally{f.close();}
 });
 

@@ -4,6 +4,7 @@ import { QuestionCircle24Regular } from '@vicons/fluent';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMenuStore } from '../../store/menu';
+import { useAchievementStore } from '../../store/achievementStore';
 import { useFeedbackModalStore } from '../../store/feedbackModalStore';
 import { useKeyboardShortcutsModalStore } from '../../store/keyboardShortcutsModalStore';
 import { useOnboardingStore } from '../../store/onboardingStore';
@@ -18,6 +19,11 @@ const show = ref(false);
 function navigate(path: string) {
     show.value = false;
     menuStore.setMenu(path);
+}
+
+function openHelpPortal() {
+    useAchievementStore().record('help');
+    navigate('/help-portal');
 }
 
 function open(url: string) {
@@ -63,7 +69,7 @@ function openKeyboardShortcuts() {
             <NButton quaternary style="justify-content: flex-start; padding: 6px 10px; border-radius: 8px" @click="openTour">
                 📖&nbsp; App tour
             </NButton>
-            <NButton quaternary style="justify-content: flex-start; padding: 6px 10px; border-radius: 8px" @click="navigate('/help-portal')">
+            <NButton quaternary style="justify-content: flex-start; padding: 6px 10px; border-radius: 8px" @click="openHelpPortal">
                 📖&nbsp; {{ t('Help Portal') }}
             </NButton>
             <NButton quaternary style="justify-content: flex-start; padding: 6px 10px; border-radius: 8px" @click="openKeyboardShortcuts">

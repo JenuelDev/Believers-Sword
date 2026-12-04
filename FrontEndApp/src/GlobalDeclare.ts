@@ -54,6 +54,8 @@ declare global {
             getVerses: (args: string) => Promise<Array<any>>;
             getVersesCount: (args: string) => Promise<number>;
             getChapterHighlights: (args: string) => Promise<Array<any>>;
+            countHighlights: () => Promise<number>;
+            countAchievementData: () => Promise<{ highlights: number; notes: number; clipNotes: number; bookmarks: number }>;
             getHighlights: (args: string) => Promise<Array<any>>;
             searchBible: (args: string) => Promise<searchBibleType>;
             /**

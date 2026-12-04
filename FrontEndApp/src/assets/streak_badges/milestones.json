@@ -1,0 +1,192 @@
+{
+  "app_open": [
+    {
+      "days": 3,
+      "art": "app_open_3.svg"
+    },
+    {
+      "days": 7,
+      "art": "app_open_7.svg"
+    },
+    {
+      "days": 14,
+      "art": "app_open_14.svg"
+    },
+    {
+      "days": 21,
+      "art": "app_open_21.svg"
+    },
+    {
+      "days": 30,
+      "art": "app_open_30.svg"
+    },
+    {
+      "days": 50,
+      "art": "app_open_50.svg"
+    },
+    {
+      "days": 75,
+      "art": "app_open_75.svg"
+    },
+    {
+      "days": 100,
+      "art": "app_open_100.svg"
+    },
+    {
+      "days": 150,
+      "art": "app_open_150.svg"
+    },
+    {
+      "days": 200,
+      "art": "app_open_200.svg"
+    },
+    {
+      "days": 250,
+      "art": "app_open_250.svg"
+    },
+    {
+      "days": 300,
+      "art": "app_open_300.svg"
+    },
+    {
+      "days": 365,
+      "art": "app_open_365.svg"
+    },
+    {
+      "days": 500,
+      "art": "app_open_500.svg"
+    },
+    {
+      "days": 1000,
+      "art": "app_open_1000.svg"
+    }
+  ],
+  "prayer": [
+    {
+      "days": 3,
+      "art": "prayer_3.svg"
+    },
+    {
+      "days": 7,
+      "art": "prayer_7.svg"
+    },
+    {
+      "days": 14,
+      "art": "prayer_14.svg"
+    },
+    {
+      "days": 21,
+      "art": "prayer_21.svg"
+    },
+    {
+      "days": 30,
+      "art": "prayer_30.svg"
+    },
+    {
+      "days": 50,
+      "art": "prayer_50.svg"
+    },
+    {
+      "days": 75,
+      "art": "prayer_75.svg"
+    },
+    {
+      "days": 100,
+      "art": "prayer_100.svg"
+    },
+    {
+      "days": 150,
+      "art": "prayer_150.svg"
+    },
+    {
+      "days": 200,
+      "art": "prayer_200.svg"
+    },
+    {
+      "days": 250,
+      "art": "prayer_250.svg"
+    },
+    {
+      "days": 300,
+      "art": "prayer_300.svg"
+    },
+    {
+      "days": 365,
+      "art": "prayer_365.svg"
+    },
+    {
+      "days": 500,
+      "art": "prayer_500.svg"
+    },
+    {
+      "days": 1000,
+      "art": "prayer_1000.svg"
+    }
+  ],
+  "devotion": [
+    {
+      "days": 3,
+      "art": "devotion_3.svg"
+    },
+    {
+      "days": 7,
+      "art": "devotion_7.svg"
+    },
+    {
+      "days": 14,
+      "art": "devotion_14.svg"
+    },
+    {
+      "days": 21,
+      "art": "devotion_21.svg"
+    },
+    {
+      "days": 30,
+      "art": "devotion_30.svg"
+    },
+    {
+      "days": 50,
+      "art": "devotion_50.svg"
+    },
+    {
+      "days": 75,
+      "art": "devotion_75.svg"
+    },
+    {
+      "days": 100,
+      "art": "devotion_100.svg"
+    },
+    {
+      "days": 150,
+      "art": "devotion_150.svg"
+    },
+    {
+      "days": 200,
+      "art": "devotion_200.svg"
+    },
+    {
+      "days": 250,
+      "art": "devotion_250.svg"
+    },
+    {
+      "days": 300,
+      "art": "devotion_300.svg"
+    },
+    {
+      "days": 365,
+      "art": "devotion_365.svg"
+    },
+    {
+      "days": 500,
+      "art": "devotion_500.svg"
+    },
+    {
+      "days": 1000,
+      "art": "devotion_1000.svg"
+    },
+    {
+      "days": 1500,
+      "art": "devotion_1500.svg"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { BookmarkEvents } from './bookmark/bookmark';
 import ClipNotes from './ClipNotes/ClipNotes';
 import downloading from './downloading/downloading';
 import highlighting from './highlights/highlighting';
+import achievementCounts from './achievements/achievementCounts';
 import PrayerList from './PrayerList/PrayerList';
 import { ipcVersionEvents } from './Versions/Versions';
 import { windowBrowserEvents } from './WindowEvents/BrowserWindowEvents';
@@ -46,6 +47,7 @@ export default (BrowserWindow: BrowserWindow) => {
 
     // Highlighting
     highlighting();
+    achievementCounts();
 
     // ClipNotes
     ClipNotes();

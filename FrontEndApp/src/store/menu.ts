@@ -58,6 +58,12 @@ export const useMenuStore = defineStore('useMenuStore', () => {
             iconDark: renderNIcon(BookStar24Filled),
         },
         {
+            label: 'streakProgress',
+            key: '/progress',
+            icon: renderNIcon(Sparkle24Regular),
+            iconDark: renderNIcon(Sparkle24Filled),
+        },
+        {
             label: 'Games',
             key: '/games',
             icon: renderNIcon(Games24Regular),
@@ -95,6 +101,7 @@ export const useMenuStore = defineStore('useMenuStore', () => {
         // '/profile',
         '/settings-page',
         '/donate-page',
+        '/progress',
         '/games',
     ]);
     watch(
@@ -115,14 +122,14 @@ export const useMenuStore = defineStore('useMenuStore', () => {
         });
     }
 
-    async function setMenuWithRoute(menu: string) {
+    async function setMenuWithRoute(menu: string, destination = menu) {
         menuSelected.value = menu;
         isRouter.value = true;
         session.set(menuSessionKey, {
             isRouter: isRouter.value,
             menuSelected: menuSelected.value,
         });
-        await router.push(menu);
+        await router.push(destination);
     }
 
     async function setMenu(menu: string) {
@@ -180,7 +187,16 @@ export const useMenuStore = defineStore('useMenuStore', () => {
                 session.set(localSavedTabsKey, savedLocalTabsKey);
             }
 
-            enableTab.value = session.get(localSavedTabsKey);
+            if (!savedLocalTabsKey.includes('/progress')) {
+                savedLocalTabsKey.push('/progress');
+                session.set(localSavedTabsKey, savedLocalTabsKey);
+            }
+            enableTab.value = savedLocalTabsKey;
+        }
+
+        if (router.currentRoute.value.name === 'StreakProgress') {
+            await setMenuWithRoute('/progress', router.currentRoute.value.fullPath);
+            return;
         }
 
         const savedMenu: { isRouter: boolean; menuSelected: string } | undefined | null = session.get(menuSessionKey);

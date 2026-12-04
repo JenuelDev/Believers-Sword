@@ -255,6 +255,7 @@ export const useAuthStore = defineStore('authStore', () => {
     }
 
     let getUserPromise: Promise<User | null> | null = null;
+    let getUserToken: string | null = null;
 
     /**
      * Get current user info.
@@ -263,19 +264,22 @@ export const useAuthStore = defineStore('authStore', () => {
      */
     function getUser(forceRefresh = false): Promise<User | null> {
         if (!forceRefresh && user.value) return Promise.resolve(user.value);
-        if (!token.value) return Promise.resolve(null);
+        const requestedToken = token.value;
+        if (!requestedToken) return Promise.resolve(null);
 
-        if (getUserPromise) return getUserPromise;
-
+        if (getUserPromise && getUserToken === requestedToken) return getUserPromise;
+        getUserToken = requestedToken;
         getUserPromise = axios.get(`${API_BASE_URL}/auth/user`, {
-            headers: { Authorization: `Bearer ${token.value}` },
+            headers: { Authorization: `Bearer ${requestedToken}` },
         }).then((response) => {
+            if (token.value !== requestedToken) return null;
             if (response.data.status === 'success') {
                 user.value = response.data.user;
                 return response.data.user as User;
             }
             return null;
         }).catch((error: any) => {
+            if (token.value !== requestedToken) return null;
             console.error('Get user error:', error);
             const status = error?.response?.status;
             if (status === 401 || status === 403) {
@@ -288,7 +292,10 @@ export const useAuthStore = defineStore('authStore', () => {
             // Network errors: keep existing auth state — user is just offline
             return null;
         }).finally(() => {
-            getUserPromise = null;
+            if (getUserToken === requestedToken) {
+                getUserPromise = null;
+                getUserToken = null;
+            }
         });
 
         return getUserPromise;
@@ -456,7 +463,7 @@ export const useAuthStore = defineStore('authStore', () => {
      * `sync` service). There is no stored toggle; sync runs whenever entitled.
      */
     const syncEnabled = computed(() => isSyncEntitled.value);
-    const { lastSyncAt, loadLastSyncAt } = createAuthSessionSync({
+    const { lastSyncAt, loadLastSyncAt, cloudPulled, cloudPulls, markPulled } = createAuthSessionSync({
         isAuthenticated, token, flushPendingSettings,
     });
 
@@ -474,6 +481,9 @@ export const useAuthStore = defineStore('authStore', () => {
         syncEnabled,
         lastSyncAt,
         loadLastSyncAt,
+        cloudPulled,
+        cloudPulls,
+        markPulled,
         remoteSettings,
         pendingSettingsUpdate,
         register,

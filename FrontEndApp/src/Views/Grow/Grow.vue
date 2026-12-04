@@ -8,6 +8,7 @@ import BibleFamilyTree from './BibleFamilyTree.vue';
 import BibleQuestions from './BibleQuestions/BibleQuestions.vue';
 import { bibleFamilyTreeNote } from './bibleFamilyTree';
 import GrowResourceCard from './GrowResourceCard.vue';
+import { useAchievementStore } from '../../store/achievementStore';
 import sermonsCover from '../../assets/grow/covers/sermons.jpg';
 import infographicsCover from '../../assets/grow/covers/infographics.jpg';
 import questionsCover from '../../assets/grow/covers/questions.jpg';
@@ -16,6 +17,12 @@ import familyTreeCover from '../../assets/grow/covers/family-tree.jpg';
 type Screen = 'hub' | 'sermons' | 'infographics' | 'questions' | 'familyTree';
 
 const activeScreen = ref<Screen>('hub');
+const discoverKey = { sermons: 'sermons', infographics: 'infographics', questions: 'bible_questions', familyTree: 'family_tree' } as const;
+function open(screen: Exclude<Screen, 'hub'>) {
+    // The web only links the infographics ZIP (no viewer), so that badge stays mobile-only there.
+    if (screen !== 'infographics' || isDesktop) useAchievementStore().record(discoverKey[screen]);
+    activeScreen.value = screen;
+}
 // Desktop reads the bundled questions.db; the web reads the backend API.
 const isDesktop = Boolean(window.isElectron);
 const downloadState = useInfographicsDownload();
@@ -46,7 +53,7 @@ onMounted(() => {
                         description="Explore Bible teaching to deepen your understanding and strengthen your faith."
                         :cover="sermonsCover"
                         icon="mdi:church-outline"
-                        @click="activeScreen = 'sermons'"
+                        @click="open('sermons')"
                     >
                         <span>Browse sermons</span>
                     </GrowResourceCard>
@@ -55,7 +62,7 @@ onMounted(() => {
                         description="www.wesleyhuff.com"
                         :cover="infographicsCover"
                         icon="mdi:book-open-page-variant-outline"
-                        @click="activeScreen = 'infographics'"
+                        @click="open('infographics')"
                     >
                         <template #default>
                             <Icon v-if="busy" icon="mdi:download" />
@@ -72,7 +79,7 @@ onMounted(() => {
                         description="Explore questions about God, faith, and the Bible"
                         :cover="questionsCover"
                         icon="mdi:comment-question-outline"
-                        @click="activeScreen = 'questions'"
+                        @click="open('questions')"
                     >
                         <Icon :icon="isDesktop ? 'mdi:check' : 'mdi:comment-question-outline'" />
                         <span>{{ isDesktop ? 'Available offline' : 'Browse questions' }}</span>
@@ -82,7 +89,7 @@ onMounted(() => {
                         description="From Adam to Jesus Christ"
                         :cover="familyTreeCover"
                         icon="mdi:family-tree"
-                        @click="activeScreen = 'familyTree'"
+                        @click="open('familyTree')"
                     >
                         <Icon icon="mdi:check" />
                         <span>Available offline</span>

@@ -86,3 +86,15 @@ test('queued Four Pictures solves survive remote deletion until uploaded', async
     await apply(page);
     assert.equal(await db('fpow_level_progress').first(), undefined);
 });
+
+
+test('unowned legacy streak logs do not hold the general sync cursor', async () => {
+    await db('sync_logs').insert([
+        { table_name: 'prayer_days', record_key: '2026-12-03', action: 'created' },
+        { table_name: 'devotion_days', record_key: '2026-12-03', action: 'created' },
+    ]);
+    const result = await apply({ bookmarks: [{ key: 'remote', book_number: 10, chapter: 1, verse: 1 }] });
+    assert.equal(result.success, true);
+    assert.equal(result.hasPendingChanges, false);
+    assert.ok(await db('bookmarks').where({ key: 'remote' }).first());
+});

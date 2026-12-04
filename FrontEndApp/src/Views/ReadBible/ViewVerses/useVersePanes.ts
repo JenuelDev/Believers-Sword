@@ -2,6 +2,7 @@ import { ref, nextTick, onUnmounted } from 'vue';
 import SESSION from '../../../util/session';
 import { useBibleStore } from '../../../store/BibleStore';
 import { useModuleStore } from '../../../store/moduleStore';
+import { useAchievementStore } from '../../../store/achievementStore';
 
 export function useVersePanes({ bibleStore, moduleStore }: {
     bibleStore: ReturnType<typeof useBibleStore>;
@@ -71,6 +72,7 @@ export function useVersePanes({ bibleStore, moduleStore }: {
         }
 
         bibleStore.selectedBibleVersions.push(newVersion);
+        useAchievementStore().record('split_screen');
         // Distribute pane sizes evenly
         const count = bibleStore.selectedBibleVersions.length;
         splitPaneSizes.value = Array(count).fill(100 / count);

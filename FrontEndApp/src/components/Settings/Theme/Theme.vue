@@ -2,8 +2,13 @@
 import { NIcon, NButton } from 'naive-ui';
 import { Moon, Sun } from '@vicons/carbon';
 import { useThemeStore } from '../../../store/theme';
+import { useAchievementStore } from '../../../store/achievementStore';
 
 const themeStore = useThemeStore();
+function applyAppearance(appearance: Parameters<typeof themeStore.applyAppearanceTheme>[0]) {
+    useAchievementStore().record('appearance');
+    themeStore.applyAppearanceTheme(appearance);
+}
 </script>
 
 <template>
@@ -27,7 +32,7 @@ const themeStore = useThemeStore();
                         ? 'primary'
                         : 'default'
                 "
-                @click="themeStore.applyAppearanceTheme(appearance)"
+                @click="applyAppearance(appearance)"
             >
                 {{ $t(appearance.label) }}
             </NButton>

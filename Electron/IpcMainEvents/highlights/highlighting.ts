@@ -11,6 +11,12 @@ export type GetVerseArgs = {
 };
 
 export default () => {
+    ipcMain.handle('countHighlights', async () => {
+        // `key` has no unique constraint on desktop, so count verses rather than rows.
+        const row = await StoreDB('highlights').countDistinct({ total: 'key' }).first();
+        return Number(row?.total ?? 0);
+    });
+
     ipcMain.handle(
         'getHighLights',
         async (

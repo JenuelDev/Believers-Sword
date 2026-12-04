@@ -6,6 +6,7 @@ import { useFlipbookStore } from '../../../store/flipbookStore';
 import { useSettingStore } from '../../../store/settingStore';
 import { useTTSStore } from '../../../store/ttsStore';
 import { usePiperTTSStore } from '../../../store/piperTTSStore';
+import { useAchievementStore } from '../../../store/achievementStore';
 import { bibleBooks, type BookInfo } from '../../../util/books';
 import { stripVerseHtml as stripHtml } from '../../../util/helper';
 
@@ -13,6 +14,7 @@ const flipbookStore = useFlipbookStore();
 const settingStore = useSettingStore();
 const mainTtsStore = useTTSStore();
 const mainPiperStore = usePiperTTSStore();
+const achievements = useAchievementStore();
 
 const goToVerseNumber = ref<number | null>(null);
 const showGoToInput = ref(false);
@@ -189,6 +191,7 @@ async function speakPiperTTS(index: number, gen: number) {
 function playVerse(verseNumber: number) {
     const verseIndex = flipbookStore.verses.findIndex(v => v.verse === verseNumber);
     if (verseIndex < 0) return;
+    achievements.record('verse_reader');
 
     const gen = ++ttsGeneration;
     ttsStopped = false;

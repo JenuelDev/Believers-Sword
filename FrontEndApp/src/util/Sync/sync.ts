@@ -38,7 +38,7 @@ async function pushSync(token: string): Promise<number> {
 
     if (!unsyncedChanges.length) return 0;
 
-    const ALLOWED_TABLES = ['bookmarks', 'highlights', 'clip_notes', 'prayer_lists', 'prayer_days', 'devotion_days', 'notes', 'sermon_favorites', 'ai_conversations', 'game_lives', 'qa_group_progress', 'tf_group_progress', 'fpow_level_progress'];
+    const ALLOWED_TABLES = ['bookmarks', 'highlights', 'clip_notes', 'prayer_lists', 'notes', 'sermon_favorites', 'ai_conversations', 'game_lives', 'qa_group_progress', 'tf_group_progress', 'fpow_level_progress'];
     const ALLOWED_ACTIONS = ['created', 'updated', 'deleted'];
 
     // Discard legacy entries: no record_key, unknown table name, or unknown action.
@@ -134,7 +134,13 @@ async function pullSync(token: string): Promise<void> {
             throw new Error('The sync session changed during download.');
         }
 
-        await applyPullPage(window.browserWindow, response.data);
+        // Progress fetches account-scoped streaks through its free endpoint.
+        const page = { ...response.data };
+        delete page.prayer_days;
+        delete page.devotion_days;
+        page.sync_logs = page.sync_logs?.filter((entry: { table_name: string }) =>
+            entry.table_name !== 'prayer_days' && entry.table_name !== 'devotion_days');
+        await applyPullPage(window.browserWindow, page);
 
         if (settings && !authStore.pendingSettingsUpdate) {
             authStore.remoteSettings = settings;
@@ -244,6 +250,7 @@ export async function runPullSync(force = false): Promise<void> {
         await pullSync(token);
         consecutiveFailures = 0;
         backoffUntil = 0;
+        authStore.markPulled(token);
         authStore.loadLastSyncAt();
         reloadStoresAfterPull();
     } catch (error: any) {

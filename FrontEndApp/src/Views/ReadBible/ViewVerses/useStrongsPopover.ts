@@ -1,6 +1,8 @@
 import { ref, onUnmounted } from 'vue';
+import { useAchievementStore } from '../../../store/achievementStore';
 
 export function useStrongsPopover(isEnabled: () => boolean) {
+    const achievements = useAchievementStore();
     // --- Strong's numbers -------------------------------------------------------
     // The verse markup embeds bare Strong's numbers in <s> tags (e.g.
     // "God<s>430</s>"). Old Testament books (book_number < 470) are Hebrew (H),
@@ -182,6 +184,7 @@ export function useStrongsPopover(isEnabled: () => boolean) {
         const word = (event.target as Element | null)?.closest?.('.strongs-word');
         if (word !== finishedPress.word || !finishedPress.word.isConnected) return;
         event.stopPropagation();
+        achievements.record('strongs');
         void openStrongsPopover(finishedPress.word, finishedPress.verse);
     }
 

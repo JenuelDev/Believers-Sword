@@ -8,6 +8,7 @@ import CrossReferences from './CrossReferences.vue';
 import Commentaries from './Commentaries.vue';
 import useNoteStore from '../../../store/useNoteStore';
 import SESSION from '../../../util/session';
+import { useAchievementStore } from '../../../store/achievementStore';
 import useNoteTransfer, { exportOptions, importOptions } from './useNoteTransfer';
 
 const EditorRef = ref<{
@@ -53,6 +54,8 @@ watch(
 
 watch(activeTab, (tab) => {
     SESSION.set('take-note-active-tab', tab);
+    // Only a tab click changes activeTab (the restored tab is its initial value).
+    if (tab === 'cross-references') useAchievementStore().record('cross_references');
 });
 
 onMounted(async () => {

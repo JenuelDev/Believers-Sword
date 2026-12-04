@@ -170,6 +170,13 @@ const stub: Window['browserWindow'] = {
         const params = new URLSearchParams({ book_number: String(book_number), chapter: String(chapter) });
         return apiFetch(`/highlights/chapter?${params}`, []);
     },
+    countHighlights: async () => (await apiRequest<{ count: number }>('/highlights/count')).count,
+    countAchievementData: async () => {
+        const counts = await apiRequest<{ highlights: number; notes: number; clip_notes: number; bookmarks: number }>(
+            '/achievements/counts',
+        );
+        return { highlights: counts.highlights, notes: counts.notes, clipNotes: counts.clip_notes, bookmarks: counts.bookmarks };
+    },
     getHighlights: async (args: string) => {
         const { page, search, limit } = JSON.parse(args);
         return fetchPagedList('/highlights', { page, search, limit });

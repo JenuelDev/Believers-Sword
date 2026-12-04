@@ -11,6 +11,7 @@ import {
 import { themesOptions } from '../../util/themes';
 import { appearanceThemeOptions } from '../../util/appearanceThemes';
 import { themePresets, type ThemePreset } from '../../util/themePresets';
+import { useAchievementStore } from '../../store/achievementStore';
 
 const themeStore = useThemeStore();
 
@@ -55,7 +56,13 @@ function appearanceFor(key: string) {
     return appearanceThemeOptions.find((a) => a.key === key);
 }
 
+function applyAppearance(appearance: Parameters<typeof themeStore.applyAppearanceTheme>[0]) {
+    useAchievementStore().record('appearance');
+    themeStore.applyAppearanceTheme(appearance);
+}
+
 function applyPreset(preset: ThemePreset) {
+    useAchievementStore().record('appearance');
     const ap = appearanceFor(preset.appearance);
     if (ap) themeStore.applyAppearanceTheme(ap);
     themeStore.changePrimaryColor(preset.accent);
@@ -154,7 +161,7 @@ function presetBarColor(preset: ThemePreset): string {
                             <NButton
                                 v-for="appearance in themeStore.appearanceThemeOptions"
                                 :key="appearance.key"
-                                @click="themeStore.applyAppearanceTheme(appearance)"
+                                @click="applyAppearance(appearance)"
                                 secondary
                                 round
                                 size="small"

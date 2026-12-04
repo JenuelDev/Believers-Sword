@@ -48,6 +48,8 @@ contextBridge.exposeInMainWorld('browserWindow', {
     // Highlights
     getChapterHighlights: (args: any) =>
         ipcRenderer.invoke('getChapterHighlights', JSON.parse(args)),
+    countHighlights: () => ipcRenderer.invoke('countHighlights'),
+    countAchievementData: () => ipcRenderer.invoke('countAchievementData'),
     getHighlights: (args: any) => ipcRenderer.invoke('getHighLights', JSON.parse(args)),
     saveHighlight: (args: any) => ipcRenderer.invoke('saveHighlight', JSON.parse(args)),
     deleteHighlight: (args: { key: string }) =>

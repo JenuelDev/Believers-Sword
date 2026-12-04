@@ -65,6 +65,11 @@ export const routes: Array<RouteRecordRaw> = [
         component: BibleQuestionWindow,
     },
     {
+        name: 'StreakProgress',
+        path: '/progress',
+        component: () => import('../Views/Progress/StreakProgress.vue'),
+    },
+    {
         name: 'DailyDevotional',
         path: '/daily-devotional',
         component: DailyDevotional,

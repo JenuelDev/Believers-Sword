@@ -15,6 +15,10 @@ import ReadBible from './Views/ReadBible/ReadBible.vue';
 import { useMenuStore } from './store/menu';
 import { usePrayerStreakStore } from './store/prayerStreakStore';
 import { useDevotionStreakStore } from './store/devotionStreakStore';
+import { useStreakProgressStore } from './store/streakProgressStore';
+import { useAchievementStore } from './store/achievementStore';
+import { useAchievementSeenStore } from './store/achievementSeenStore';
+import { useAchievementInboxStore } from './store/achievementInboxStore';
 import { useNavBadgesStore } from './store/navBadgesStore';
 import { onBeforeMount, onBeforeUnmount, onMounted, ref, watch, h } from 'vue';
 import { useThemeStore } from './store/theme';
@@ -63,13 +67,23 @@ const themeStore = useThemeStore();
 const prayerStreak = usePrayerStreakStore();
 const devotionStreak = useDevotionStreakStore();
 const navBadges = useNavBadgesStore();
+const streakProgress = useStreakProgressStore();
+const achievements = useAchievementStore();
+const seenBadges = useAchievementSeenStore();
+const inbox = useAchievementInboxStore();
+let streakTimer: number | undefined;
+const recordForeground = () => {
+    if (!isPopupWindow.value && (window.isElectron || authStore.isAuthenticated)) streakProgress.visit();
+};
+watch(() => [authStore.user?.id, isPopupWindow.value], recordForeground);
 const isSideBarCollapse = ref(true);
 const savedLocaleKey = 'saveLanguageStorageKey';
 const { locale, t } = useI18n();
 useMainStore();
 
-// Which sidebar entries should show a daily "attention" red dot.
+// Which sidebar entries should show a red dot: a pending daily activity, or a new badge.
 function dotForKey(key: string): boolean {
+    if (key === '/progress') return inbox.hasUnseen;
     if (key === '/prayer-list') return !prayerStreak.prayedToday && !navBadges.prayerVisitedToday;
     if (key === '/daily-devotional') return !devotionStreak.completedToday;
     if (key === '/games') return navBadges.showGamesDot;
@@ -124,9 +138,30 @@ onMounted(async () => {
 
     // Drop AI insight/sermon cache entries older than 3 days (best-effort).
 
-    // Load streak days so the Prayer/Devotion nav dots are accurate from launch.
-    void prayerStreak.loadDays();
-    void devotionStreak.loadDays();
+    streakProgress.start();
+    recordForeground();
+    window.addEventListener('focus', recordForeground);
+    document.addEventListener('visibilitychange', recordForeground);
+    window.addEventListener('online', streakProgress.refresh);
+    window.addEventListener('storage', streakProgress.refreshStorage);
+    streakTimer = window.setInterval(() => {
+        streakProgress.refresh();
+        achievements.retry();
+        seenBadges.retry();
+    }, 60000);
+    achievements.start();
+    window.addEventListener('focus', achievements.refresh);
+    window.addEventListener('online', achievements.refresh);
+    window.addEventListener('storage', achievements.refreshStorage);
+    // The new-badge dot: seen badges (account-wide) and the earned badges not yet shown.
+    seenBadges.start();
+    window.addEventListener('focus', seenBadges.refresh);
+    window.addEventListener('online', seenBadges.refresh);
+    window.addEventListener('storage', seenBadges.refreshStorage);
+    inbox.start();
+    window.addEventListener('focus', inbox.refreshCounts);
+    window.addEventListener('online', inbox.refreshCounts);
+    window.addEventListener('highlights-refreshed', inbox.refreshCounts);
 
     // Count opening/focusing the app as activity so reminders reset.
     pingReminderActivity();
@@ -141,6 +176,20 @@ const pingReminderActivity = () => {
 
 onBeforeUnmount(() => {
     window.removeEventListener('focus', pingReminderActivity);
+    window.removeEventListener('focus', recordForeground);
+    document.removeEventListener('visibilitychange', recordForeground);
+    window.removeEventListener('online', streakProgress.refresh);
+    window.removeEventListener('storage', streakProgress.refreshStorage);
+    window.removeEventListener('focus', achievements.refresh);
+    window.removeEventListener('online', achievements.refresh);
+    window.removeEventListener('storage', achievements.refreshStorage);
+    window.removeEventListener('focus', seenBadges.refresh);
+    window.removeEventListener('online', seenBadges.refresh);
+    window.removeEventListener('storage', seenBadges.refreshStorage);
+    window.removeEventListener('focus', inbox.refreshCounts);
+    window.removeEventListener('online', inbox.refreshCounts);
+    window.removeEventListener('highlights-refreshed', inbox.refreshCounts);
+    window.clearInterval(streakTimer);
 });
 </script>
 <template>

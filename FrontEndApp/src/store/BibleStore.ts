@@ -116,6 +116,7 @@ export const useBibleStore = defineStore('useBibleStore', () => {
         };
         const bibleService = getBibleService();
         chapterHighlights.value = await bibleService.getChapterHighlights(args);
+        window.dispatchEvent(new Event('highlights-refreshed'));
     }
 
     let getVersesRequestId = 0;

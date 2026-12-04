@@ -6,6 +6,7 @@ import { ref, computed, nextTick, watch, type PropType } from 'vue';
 import { ContextMenuOptions, ClearHighlightOption } from './ContextMenuOptions';
 import { useBookmarkStore } from '../../../../store/bookmark';
 import { useBibleStore } from '../../../../store/BibleStore';
+import { useAchievementStore } from '../../../../store/achievementStore';
 import { debouncedRunSync } from '../../../../util/Sync/sync';
 import { stripVerseHtml } from '../../../../util/helper';
 import { colors } from '../../../../util/highlighter';
@@ -132,6 +133,7 @@ async function copyVerses() {
         .join('\n');
     try {
         await writeToClipboard(text);
+        useAchievementStore().record('copy_verse');
         message.success(verses.length > 1 ? 'Verses copied' : 'Verse copied');
     } catch {
         message.error('Could not copy. Please try again.');

@@ -11,8 +11,9 @@ function fixture(paid = false) {
     let logouts = 0;
     let reloads = 0;
     const requests = [];
+    const marked = [];
     const auth = { isAuthenticated: true, isSyncEntitled: paid, syncEnabled: paid,
-        token: 'token', loadLastSyncAt() {}, logout() { logouts++; } };
+        token: 'token', loadLastSyncAt() {}, logout() { logouts++; }, markPulled(token) { marked.push(token); } };
     global.window = { browserWindow: { getLastSyncTimestamp: async () => '0' } };
     const store = new Proxy({}, { get: () => () => { reloads++; } });
     const dependencies = {
@@ -42,7 +43,7 @@ function fixture(paid = false) {
         if (!(name in dependencies)) throw new Error(`Unexpected dependency ${name}`);
         return dependencies[name];
     }, module, module.exports);
-    return { sync: module.exports, auth, requests, get applied() { return applied; },
+    return { sync: module.exports, auth, requests, marked, get applied() { return applied; },
         get reloads() { return reloads; }, get logouts() { return logouts; },
         setResponseHook(fn) { responseHook = fn; }, close() { global.window = previous; } };
 }
@@ -56,6 +57,7 @@ for (const paid of [false, true]) {
             assert.equal(f.requests[0].options.params.since, '0');
             assert.equal(f.applied, 1);
             assert.equal(f.reloads, 8);
+            assert.deepEqual(f.marked, ['token'], 'the download counts for the session it ran in');
         } finally { f.close(); }
     });
 }
@@ -113,5 +115,6 @@ test('logout discards an in-flight response', async () => {
         await f.sync.runPullSync();
         assert.equal(f.applied, 0);
         assert.equal(f.reloads, 0);
+        assert.deepEqual(f.marked, []);
     } finally { f.close(); }
 });

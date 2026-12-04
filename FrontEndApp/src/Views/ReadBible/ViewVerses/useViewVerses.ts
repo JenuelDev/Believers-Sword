@@ -12,6 +12,7 @@ import { SlideSearch28Filled } from '@vicons/fluent';
 import { useThemeStore } from '../../../store/theme';
 import { useTTSStore } from '../../../store/ttsStore';
 import { usePiperTTSStore } from '../../../store/piperTTSStore';
+import { useAchievementStore } from '../../../store/achievementStore';
 import { useSettingStore } from '../../../store/settingStore';
 import { useMainStore } from '../../../store/main';
 import { useFlipbookStore } from '../../../store/flipbookStore';
@@ -38,6 +39,7 @@ export function useViewVerses() {
     const themeStore = useThemeStore();
     const ttsStore = useTTSStore();
     const piperStore = usePiperTTSStore();
+    const achievements = useAchievementStore();
     const settingStore = useSettingStore();
     const mainStore = useMainStore();
     const flipbookStore = useFlipbookStore();
@@ -74,10 +76,12 @@ export function useViewVerses() {
                     });
                     return;
                 }
+                achievements.record('verse_reader');
                 piperStore.playFromVerse(verseIndex, versionIndex);
                 break;
             case 'browser-tts':
             default:
+                achievements.record('verse_reader');
                 ttsStore.playFromVerse(verseIndex, versionIndex);
                 break;
         }
@@ -218,6 +222,7 @@ export function useViewVerses() {
         if (!text || !event.clipboardData) return;
         event.clipboardData.setData('text/plain', text);
         event.preventDefault();
+        achievements.record('copy_verse');
     }
     const selectedVerseNumbers = ref<number[]>([]);
     const lastMultiSelectVerse = ref<number | null>(null);

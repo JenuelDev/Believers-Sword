@@ -1,4 +1,4 @@
-import { onScopeDispose, ref, watch, type Ref } from 'vue';
+import { computed, onScopeDispose, ref, watch, type Ref } from 'vue';
 import { runPullSync, resetSyncBackoff } from '../../util/Sync/sync';
 
 /** Downloads follow the authenticated session, independently of paid uploads. */
@@ -9,6 +9,16 @@ export function createAuthSessionSync(options: {
 }) {
     const { isAuthenticated, token, flushPendingSettings } = options;
     const lastSyncAt = ref<string | null>(null);
+    // The session token the last finished cloud download ran for.
+    const pulledFor = ref<string | null>(null);
+    /** Finished cloud downloads so far, so listeners can re-read local data. */
+    const cloudPulls = ref(0);
+    /** A cloud download has finished in this signed-in session (free or paid). */
+    const cloudPulled = computed(() => token.value !== null && pulledFor.value === token.value);
+    function markPulled(sessionToken: string) {
+        pulledFor.value = sessionToken;
+        cloudPulls.value++;
+    }
     let interval: ReturnType<typeof setInterval> | null = null;
     let lastFocusAt = 0;
 
@@ -49,5 +59,5 @@ export function createAuthSessionSync(options: {
             lastSyncAt.value = ts && ts !== '0' ? ts : null;
         } catch { /* Best effort while offline. */ }
     }
-    return { lastSyncAt, loadLastSyncAt };
+    return { lastSyncAt, loadLastSyncAt, cloudPulled, cloudPulls, markPulled };
 }
