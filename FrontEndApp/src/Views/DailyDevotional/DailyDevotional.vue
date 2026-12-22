@@ -10,7 +10,11 @@ import { getBibleService } from '../../services/BibleService';
 import { useDevotionCompletion } from './useDevotionCompletion';
 import { useAuthStore } from '../../store/authStore';
 import { useMenuStore } from '../../store/menu';
+import { useDevotionalPlanStore } from '../../store/devotionalPlanStore';
 import DailyDevotionalAd from './DailyDevotionalAd.vue';
+import CalibrationDialog from './calibration/CalibrationDialog.vue';
+import CalibrationIntro from './calibration/CalibrationIntro.vue';
+import { isNewDay, localDate } from './calibration/plan';
 
 // Maps i18n locale names to ISO codes used in devotionals.db.
 // Falls back to 'en' for any locale not in the DB.
@@ -50,6 +54,8 @@ const bibleStore = useBibleStore();
 const devotionStreak = useDevotionStreakStore();
 const auth = useAuthStore();
 const menu = useMenuStore();
+const planStore = useDevotionalPlanStore();
+const showCalibration = ref(false);
 // Reader navigation hides routed pages without unmounting them.
 const showAds = computed(() => !window.isElectron && !auth.isSyncEntitled
     && menu.isRouter && menu.menuSelected === '/daily-devotional');
@@ -183,7 +189,17 @@ async function openVersePreview(verseRef: string) {
     }
 }
 
+// The local date today's reading was loaded for; a new day loads the next one.
+const shownDate = ref(localDate(new Date()));
+
+// In personal mode today's reading comes from the calibrated year; otherwise the bundled (or web) reading as always.
 async function loadTodayDevotional() {
+    shownDate.value = localDate(new Date());
+    if (planStore.isPersonal) {
+        devotional.value = planStore.todayReading();
+        loading.value = false;
+        return;
+    }
     loading.value = true;
     try {
         devotional.value = await window.browserWindow.getTodayDevotional(langCode());
@@ -192,13 +208,37 @@ async function loadTodayDevotional() {
     }
 }
 
-onMounted(() => {
-    loadTodayDevotional();
+// "Day n of 365" in a personal year, else the bundled day of the year.
+const dayBadge = computed(() => {
+    void shownDate.value;
+    const day = planStore.todayNumber();
+    const total = planStore.plan?.readings.length;
+    if (planStore.isPersonal && day && total) return t('devotionalTodayOf', { day, total });
+    return `${t('Day')} ${devotional.value?.day_number ?? ''}`;
+});
+
+onMounted(async () => {
+    await planStore.start();
+    // The web keeps no copy of the year: wait for the account's, so the standard reading never shows first.
+    if (!window.isElectron) await planStore.refresh();
+    void loadTodayDevotional();
+    // A recalibration on another device shows up: hourly on the desktop app, on every open on the web.
+    if (window.isElectron) void planStore.refresh();
     // If today's devotion is already done, open straight to the completion view.
     void devotionStreak.loadDays();
     window.addEventListener('focus', refreshWebDays);
     window.addEventListener('online', refreshWebDays);
+    window.addEventListener('focus', turnToToday);
+    document.addEventListener('visibilitychange', turnToToday);
 });
+
+// A page left open overnight turns to the new day's reading when the reader comes back to it.
+function turnToToday() {
+    if (document.visibilityState === 'hidden' || !isNewDay(shownDate.value, new Date())) return;
+    activeStep.value = 0;
+    void loadTodayDevotional();
+    void devotionStreak.loadDays();
+}
 
 // Web storage is REST-backed, including for accounts without automatic sync.
 function refreshWebDays() {
@@ -208,9 +248,15 @@ function refreshWebDays() {
 onBeforeUnmount(() => {
     window.removeEventListener('focus', refreshWebDays);
     window.removeEventListener('online', refreshWebDays);
+    window.removeEventListener('focus', turnToToday);
+    document.removeEventListener('visibilitychange', turnToToday);
 });
 
 watch(locale, loadTodayDevotional);
+watch(() => planStore.plan, () => {
+    activeStep.value = 0;
+    void loadTodayDevotional();
+});
 </script>
 
 <template>
@@ -230,10 +276,17 @@ watch(locale, loadTodayDevotional);
             <template v-else>
                 <!-- In-progress devotion — hidden once finished -->
                 <template v-if="!finished">
+                <CalibrationIntro @calibrate="showCalibration = true" />
                 <!-- Header -->
                 <div class="devo-header">
                     <p class="devo-date">{{ dateLabel }}</p>
-                    <span class="devo-day-badge">{{ $t('Day') }} {{ devotional.day_number }}</span>
+                    <div class="devo-badge-row">
+                        <span class="devo-day-badge">{{ dayBadge }}</span>
+                        <button type="button" class="devo-calibrate-btn" :title="t('devotionalCalibrate')"
+                            :aria-label="t('devotionalCalibrate')" @click="showCalibration = true">
+                            <Icon icon="mdi:tune-variant" />
+                        </button>
+                    </div>
                     <h1 class="devo-title">{{ devotional.title }}</h1>
 
                     <!-- Verse chips -->
@@ -327,6 +380,7 @@ watch(locale, loadTodayDevotional);
 
                 <!-- Completion-only view — today's devotion is done -->
                 <div v-else class="devo-complete">
+                    <CalibrationIntro @calibrate="showCalibration = true" />
                     <div class="devo-complete-badge">
                         <Icon icon="mdi:check-circle" />
                     </div>
@@ -362,12 +416,18 @@ watch(locale, loadTodayDevotional);
                         <Icon icon="mdi:refresh" class="text-sm" />
                         {{ $t('Start Devotion again') }}
                     </button>
+                    <button type="button" class="devo-restart devo-restart-secondary" @click="showCalibration = true">
+                        <Icon icon="mdi:tune-variant" class="text-sm" />
+                        {{ t('devotionalCalibrate') }}
+                    </button>
                 </div>
                 <div v-if="finished && showAds" class="devo-bottom">
                     <DailyDevotionalAd />
                 </div>
             </template>
         </div>
+
+        <CalibrationDialog v-model:show="showCalibration" />
 
         <!-- Verse Preview Modal -->
         <NModal v-model:show="showVerseModal" preset="card" class="verse-preview-modal" :style="{ maxWidth: '520px' }">

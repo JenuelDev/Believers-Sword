@@ -415,6 +415,10 @@ const stub: Window['browserWindow'] = {
 
     // ---------- Devotional ----------
     ...createDevotionalBridge(apiFetch),
+    // The web keeps no copy of the calibrated year: it always reads it from the server.
+    getDevotionalPlan: async () => null,
+    saveDevotionalPlan: async () => {},
+    clearDevotionalPlan: async () => {},
 
     // ---------- Cross References ----------
     ...createCrossReferenceBridge(),

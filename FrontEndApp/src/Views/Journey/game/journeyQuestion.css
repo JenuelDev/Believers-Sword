@@ -1,0 +1,13 @@
+/* Shared by the Journey question views (qa, tf, fp). */
+.journey-question { display: flex; flex-direction: column; gap: 16px; }
+.journey-prompt {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-bg-elevated);
+    color: var(--theme-text);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.journey-options { display: flex; flex-direction: column; gap: 8px; }

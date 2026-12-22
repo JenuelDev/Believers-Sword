@@ -337,6 +337,10 @@ declare global {
                 go_action: string;
                 verses: string[];
             } | null>;
+            // The calibrated devotional year kept on this computer (null on the web, which reads the server).
+            getDevotionalPlan: () => Promise<import('./Views/DailyDevotional/calibration/plan').DevotionalPlan | null>;
+            saveDevotionalPlan: (plan: import('./Views/DailyDevotional/calibration/plan').DevotionalPlan) => Promise<void>;
+            clearDevotionalPlan: () => Promise<void>;
 
             // Games — lives (shared 7-life pool)
             gameGetLives: () => Promise<number>;

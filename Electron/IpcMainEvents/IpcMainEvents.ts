@@ -17,6 +17,7 @@ import { SermonHandlers } from './Sermons/SermonHandlers';
 import { PiperTTSHandlers } from './Piper/PiperTTS';
 import Commentaries from '../Modules/Commentaries/Commentaries';
 import DailyDevotional from './DailyDevotional/DailyDevotional';
+import DevotionalPlan from './DailyDevotional/DevotionalPlan';
 import importing from './importing/importing';
 import importCommentary from './importing/importCommentary';
 import exporting from './exporting/exporting';
@@ -84,6 +85,7 @@ export default (BrowserWindow: BrowserWindow) => {
 
     // daily devotional handlers
     DailyDevotional();
+    DevotionalPlan();
 
     // bible import handlers
     importing(BrowserWindow);

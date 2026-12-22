@@ -8,7 +8,7 @@ import { useAuthStore } from '../../store/authStore';
 import { useStreakProgressStore } from '../../store/streakProgressStore';
 import { resolveAvatarUrl, useAvatarUrl } from '../../util/avatar';
 import { fetchBoard, fetchMe, setHidden, type HallOfFameBoard, type HallOfFameEntry, type HallOfFameMe } from './hallOfFameApi';
-import { medalFor, youState } from './hallOfFame';
+import { maskedName, medalFor, youState } from './hallOfFame';
 
 // The Hall of Fame tab of Achievements: the longest current App Open streaks and, pinned below,
 // your own rank with "Hide my name". Pending streak days are sent first, so today's open counts.
@@ -119,7 +119,7 @@ watch(() => auth.token, () => {
                         <Person24Regular v-else aria-hidden="true" />
                     </span>
                     <span class="fame-name">
-                        <strong>{{ entry.hidden || !entry.name ? t('hallOfFameAnonymous') : entry.name }}</strong>
+                        <strong>{{ entry.hidden || !entry.name ? t('hallOfFameAnonymous') : maskedName(entry.name) }}</strong>
                         <small>{{ t('hallOfFameBest', { count: number.format(entry.best) }) }}</small>
                     </span>
                     <strong class="fame-days">{{ t('achievementDays', { count: number.format(entry.current) }, entry.current) }}</strong>

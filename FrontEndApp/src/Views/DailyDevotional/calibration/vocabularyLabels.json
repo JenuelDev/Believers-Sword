@@ -1,0 +1,732 @@
+{
+  "life_stages": {
+    "student": {
+      "en": "Student",
+      "ko": "학생",
+      "tl": "Estudyante",
+      "pt": "Estudante"
+    },
+    "working": {
+      "en": "Working",
+      "ko": "직장인",
+      "tl": "Nagtatrabaho",
+      "pt": "Trabalhando"
+    },
+    "job-seeking": {
+      "en": "Looking for work",
+      "ko": "구직 중",
+      "tl": "Naghahanap ng trabaho",
+      "pt": "Procurando emprego"
+    },
+    "pregnant": {
+      "en": "Expecting a baby",
+      "ko": "임신 중",
+      "tl": "Nagdadalang-tao",
+      "pt": "Esperando um bebê"
+    },
+    "parent": {
+      "en": "Parent",
+      "ko": "부모",
+      "tl": "Magulang",
+      "pt": "Pai ou mãe"
+    },
+    "caregiver": {
+      "en": "Caregiver",
+      "ko": "돌보는 사람",
+      "tl": "Tagapag-alaga",
+      "pt": "Cuidador"
+    }
+  },
+  "faith_stages": {
+    "exploring": {
+      "en": "Exploring faith",
+      "ko": "신앙 탐색 중",
+      "tl": "Nagsisiyasat ng pananampalataya",
+      "pt": "Conhecendo a fé"
+    },
+    "new": {
+      "en": "New believer",
+      "ko": "새신자",
+      "tl": "Bagong mananampalataya",
+      "pt": "Novo na fé"
+    },
+    "growing": {
+      "en": "Growing",
+      "ko": "성장 중",
+      "tl": "Lumalago",
+      "pt": "Crescendo"
+    },
+    "mature": {
+      "en": "Mature",
+      "ko": "성숙한 신앙",
+      "tl": "Matatag sa pananampalataya",
+      "pt": "Maduro na fé"
+    }
+  },
+  "goals": {
+    "follow-jesus": {
+      "en": "Follow Jesus",
+      "ko": "예수님을 따르기",
+      "tl": "Sumunod kay Jesus",
+      "pt": "Seguir Jesus"
+    },
+    "forgive-others": {
+      "en": "Forgive others",
+      "ko": "다른 사람 용서하기",
+      "tl": "Patawarin ang iba",
+      "pt": "Perdoar os outros"
+    },
+    "give-generously": {
+      "en": "Give generously",
+      "ko": "아낌없이 베풀기",
+      "tl": "Magbigay nang bukas-palad",
+      "pt": "Dar com generosidade"
+    },
+    "grow-in-contentment": {
+      "en": "Grow in contentment",
+      "ko": "자족함 키우기",
+      "tl": "Lumago sa kasiyahan",
+      "pt": "Crescer em contentamento"
+    },
+    "grow-in-courage": {
+      "en": "Grow in courage",
+      "ko": "용기 키우기",
+      "tl": "Lumago sa tapang",
+      "pt": "Crescer em coragem"
+    },
+    "grow-in-hope": {
+      "en": "Grow in hope",
+      "ko": "소망 키우기",
+      "tl": "Lumago sa pag-asa",
+      "pt": "Crescer em esperança"
+    },
+    "grow-in-humility": {
+      "en": "Grow in humility",
+      "ko": "겸손 키우기",
+      "tl": "Lumago sa kababaang-loob",
+      "pt": "Crescer em humildade"
+    },
+    "grow-in-prayer": {
+      "en": "Grow in prayer",
+      "ko": "기도 생활 키우기",
+      "tl": "Lumago sa panalangin",
+      "pt": "Crescer na oração"
+    },
+    "listen-to-jesus": {
+      "en": "Listen to Jesus",
+      "ko": "예수님께 귀 기울이기",
+      "tl": "Makinig kay Jesus",
+      "pt": "Ouvir Jesus"
+    },
+    "listen-well": {
+      "en": "Listen well",
+      "ko": "잘 경청하기",
+      "tl": "Makinig nang mabuti",
+      "pt": "Ouvir bem"
+    },
+    "love-others": {
+      "en": "Love others",
+      "ko": "다른 사람 사랑하기",
+      "tl": "Mahalin ang kapwa",
+      "pt": "Amar os outros"
+    },
+    "obey-scripture": {
+      "en": "Obey Scripture",
+      "ko": "말씀에 순종하기",
+      "tl": "Sundin ang Kasulatan",
+      "pt": "Obedecer às Escrituras"
+    },
+    "persevere": {
+      "en": "Persevere",
+      "ko": "끝까지 견디기",
+      "tl": "Magpatuloy nang may tiyaga",
+      "pt": "Perseverar"
+    },
+    "practice-gratitude": {
+      "en": "Practice gratitude",
+      "ko": "감사 실천하기",
+      "tl": "Isabuhay ang pasasalamat",
+      "pt": "Praticar a gratidão"
+    },
+    "practice-honesty": {
+      "en": "Practice honesty",
+      "ko": "정직 실천하기",
+      "tl": "Isabuhay ang katapatan",
+      "pt": "Praticar a honestidade"
+    },
+    "seek-gods-kingdom": {
+      "en": "Seek God's kingdom",
+      "ko": "하나님의 나라 구하기",
+      "tl": "Hanapin ang kaharian ng Diyos",
+      "pt": "Buscar o reino de Deus"
+    },
+    "seek-peace": {
+      "en": "Seek peace",
+      "ko": "평화 추구하기",
+      "tl": "Hanapin ang kapayapaan",
+      "pt": "Buscar a paz"
+    },
+    "seek-wisdom": {
+      "en": "Seek wisdom",
+      "ko": "지혜 구하기",
+      "tl": "Hanapin ang karunungan",
+      "pt": "Buscar sabedoria"
+    },
+    "serve-others": {
+      "en": "Serve others",
+      "ko": "다른 사람 섬기기",
+      "tl": "Paglingkuran ang iba",
+      "pt": "Servir os outros"
+    },
+    "show-mercy": {
+      "en": "Show mercy",
+      "ko": "자비 베풀기",
+      "tl": "Magpakita ng awa",
+      "pt": "Mostrar misericórdia"
+    },
+    "trust-god": {
+      "en": "Trust God",
+      "ko": "하나님 신뢰하기",
+      "tl": "Magtiwala sa Diyos",
+      "pt": "Confiar em Deus"
+    },
+    "turn-from-sin": {
+      "en": "Turn from sin",
+      "ko": "죄에서 돌이키기",
+      "tl": "Talikuran ang kasalanan",
+      "pt": "Abandonar o pecado"
+    },
+    "understand-grace": {
+      "en": "Understand grace",
+      "ko": "은혜 이해하기",
+      "tl": "Unawain ang biyaya",
+      "pt": "Compreender a graça"
+    },
+    "understand-scripture": {
+      "en": "Understand Scripture",
+      "ko": "말씀 이해하기",
+      "tl": "Unawain ang Kasulatan",
+      "pt": "Compreender as Escrituras"
+    },
+    "gentleness": {
+      "en": "Gentleness",
+      "ko": "온유함",
+      "tl": "Kahinahunan",
+      "pt": "Mansidão"
+    },
+    "bible-reading": {
+      "en": "Bible reading",
+      "ko": "성경 읽기",
+      "tl": "Pagbasa ng Biblia",
+      "pt": "Leitura bíblica"
+    },
+    "discipline": {
+      "en": "Discipline",
+      "ko": "훈련",
+      "tl": "Disiplina",
+      "pt": "Disciplina"
+    },
+    "patience": {
+      "en": "Patience",
+      "ko": "오래 참음",
+      "tl": "Pagtitiis",
+      "pt": "Paciência"
+    }
+  },
+  "categories": {
+    "attention": {
+      "en": "Attention",
+      "ko": "주의 깊음",
+      "tl": "Pagbibigay-pansin",
+      "pt": "Atenção"
+    },
+    "compassion": {
+      "en": "Compassion",
+      "ko": "긍휼",
+      "tl": "Habag",
+      "pt": "Compaixão"
+    },
+    "contentment": {
+      "en": "Contentment",
+      "ko": "자족",
+      "tl": "Kasiyahan",
+      "pt": "Contentamento"
+    },
+    "courage": {
+      "en": "Courage",
+      "ko": "용기",
+      "tl": "Tapang",
+      "pt": "Coragem"
+    },
+    "faithfulness": {
+      "en": "Faithfulness",
+      "ko": "신실함",
+      "tl": "Katapatan",
+      "pt": "Fidelidade"
+    },
+    "forgiveness": {
+      "en": "Forgiveness",
+      "ko": "용서",
+      "tl": "Pagpapatawad",
+      "pt": "Perdão"
+    },
+    "generosity": {
+      "en": "Generosity",
+      "ko": "관대함",
+      "tl": "Pagkabukas-palad",
+      "pt": "Generosidade"
+    },
+    "grace": {
+      "en": "Grace",
+      "ko": "은혜",
+      "tl": "Biyaya",
+      "pt": "Graça"
+    },
+    "gratitude": {
+      "en": "Gratitude",
+      "ko": "감사",
+      "tl": "Pasasalamat",
+      "pt": "Gratidão"
+    },
+    "honesty": {
+      "en": "Honesty",
+      "ko": "정직",
+      "tl": "Katapatan sa salita",
+      "pt": "Honestidade"
+    },
+    "hope": {
+      "en": "Hope",
+      "ko": "소망",
+      "tl": "Pag-asa",
+      "pt": "Esperança"
+    },
+    "humility": {
+      "en": "Humility",
+      "ko": "겸손",
+      "tl": "Kababaang-loob",
+      "pt": "Humildade"
+    },
+    "kindness": {
+      "en": "Kindness",
+      "ko": "친절",
+      "tl": "Kabaitan",
+      "pt": "Bondade"
+    },
+    "listening": {
+      "en": "Listening",
+      "ko": "경청",
+      "tl": "Pakikinig",
+      "pt": "Escuta"
+    },
+    "love": {
+      "en": "Love",
+      "ko": "사랑",
+      "tl": "Pag-ibig",
+      "pt": "Amor"
+    },
+    "loving-others": {
+      "en": "Loving others",
+      "ko": "이웃 사랑",
+      "tl": "Pagmamahal sa kapwa",
+      "pt": "Amar o próximo"
+    },
+    "mercy": {
+      "en": "Mercy",
+      "ko": "자비",
+      "tl": "Awa",
+      "pt": "Misericórdia"
+    },
+    "obedience": {
+      "en": "Obedience",
+      "ko": "순종",
+      "tl": "Pagsunod",
+      "pt": "Obediência"
+    },
+    "peacemaking": {
+      "en": "Peacemaking",
+      "ko": "화평",
+      "tl": "Pagbubuo ng kapayapaan",
+      "pt": "Promover a paz"
+    },
+    "perseverance": {
+      "en": "Perseverance",
+      "ko": "인내",
+      "tl": "Pagtitiyaga",
+      "pt": "Perseverança"
+    },
+    "prayer": {
+      "en": "Prayer",
+      "ko": "기도",
+      "tl": "Panalangin",
+      "pt": "Oração"
+    },
+    "priorities": {
+      "en": "Priorities",
+      "ko": "우선순위",
+      "tl": "Mga priyoridad",
+      "pt": "Prioridades"
+    },
+    "repentance": {
+      "en": "Repentance",
+      "ko": "회개",
+      "tl": "Pagsisisi",
+      "pt": "Arrependimento"
+    },
+    "scripture": {
+      "en": "Scripture",
+      "ko": "성경",
+      "tl": "Kasulatan",
+      "pt": "Escrituras"
+    },
+    "service": {
+      "en": "Service",
+      "ko": "섬김",
+      "tl": "Paglilingkod",
+      "pt": "Serviço"
+    },
+    "trust": {
+      "en": "Trust",
+      "ko": "신뢰",
+      "tl": "Pagtitiwala",
+      "pt": "Confiança"
+    },
+    "wisdom": {
+      "en": "Wisdom",
+      "ko": "지혜",
+      "tl": "Karunungan",
+      "pt": "Sabedoria"
+    },
+    "relationships": {
+      "en": "Relationships",
+      "ko": "관계",
+      "tl": "Mga relasyon",
+      "pt": "Relacionamentos"
+    },
+    "family-and-care": {
+      "en": "Family and care",
+      "ko": "가족과 돌봄",
+      "tl": "Pamilya at pag-aalaga",
+      "pt": "Família e cuidado"
+    }
+  },
+  "tags": {
+    "attention": {
+      "en": "Attention",
+      "ko": "주의 깊음",
+      "tl": "Pagbibigay-pansin",
+      "pt": "Atenção"
+    },
+    "compassion": {
+      "en": "Compassion",
+      "ko": "긍휼",
+      "tl": "Habag",
+      "pt": "Compaixão"
+    },
+    "contentment": {
+      "en": "Contentment",
+      "ko": "자족",
+      "tl": "Kasiyahan",
+      "pt": "Contentamento"
+    },
+    "courage": {
+      "en": "Courage",
+      "ko": "용기",
+      "tl": "Tapang",
+      "pt": "Coragem"
+    },
+    "faithfulness": {
+      "en": "Faithfulness",
+      "ko": "신실함",
+      "tl": "Katapatan",
+      "pt": "Fidelidade"
+    },
+    "forgiveness": {
+      "en": "Forgiveness",
+      "ko": "용서",
+      "tl": "Pagpapatawad",
+      "pt": "Perdão"
+    },
+    "generosity": {
+      "en": "Generosity",
+      "ko": "관대함",
+      "tl": "Pagkabukas-palad",
+      "pt": "Generosidade"
+    },
+    "grace": {
+      "en": "Grace",
+      "ko": "은혜",
+      "tl": "Biyaya",
+      "pt": "Graça"
+    },
+    "gratitude": {
+      "en": "Gratitude",
+      "ko": "감사",
+      "tl": "Pasasalamat",
+      "pt": "Gratidão"
+    },
+    "honesty": {
+      "en": "Honesty",
+      "ko": "정직",
+      "tl": "Katapatan sa salita",
+      "pt": "Honestidade"
+    },
+    "hope": {
+      "en": "Hope",
+      "ko": "소망",
+      "tl": "Pag-asa",
+      "pt": "Esperança"
+    },
+    "humility": {
+      "en": "Humility",
+      "ko": "겸손",
+      "tl": "Kababaang-loob",
+      "pt": "Humildade"
+    },
+    "kindness": {
+      "en": "Kindness",
+      "ko": "친절",
+      "tl": "Kabaitan",
+      "pt": "Bondade"
+    },
+    "listening": {
+      "en": "Listening",
+      "ko": "경청",
+      "tl": "Pakikinig",
+      "pt": "Escuta"
+    },
+    "love": {
+      "en": "Love",
+      "ko": "사랑",
+      "tl": "Pag-ibig",
+      "pt": "Amor"
+    },
+    "loving-others": {
+      "en": "Loving others",
+      "ko": "이웃 사랑",
+      "tl": "Pagmamahal sa kapwa",
+      "pt": "Amar o próximo"
+    },
+    "mercy": {
+      "en": "Mercy",
+      "ko": "자비",
+      "tl": "Awa",
+      "pt": "Misericórdia"
+    },
+    "obedience": {
+      "en": "Obedience",
+      "ko": "순종",
+      "tl": "Pagsunod",
+      "pt": "Obediência"
+    },
+    "peacemaking": {
+      "en": "Peacemaking",
+      "ko": "화평",
+      "tl": "Pagbubuo ng kapayapaan",
+      "pt": "Promover a paz"
+    },
+    "perseverance": {
+      "en": "Perseverance",
+      "ko": "인내",
+      "tl": "Pagtitiyaga",
+      "pt": "Perseverança"
+    },
+    "prayer": {
+      "en": "Prayer",
+      "ko": "기도",
+      "tl": "Panalangin",
+      "pt": "Oração"
+    },
+    "priorities": {
+      "en": "Priorities",
+      "ko": "우선순위",
+      "tl": "Mga priyoridad",
+      "pt": "Prioridades"
+    },
+    "repentance": {
+      "en": "Repentance",
+      "ko": "회개",
+      "tl": "Pagsisisi",
+      "pt": "Arrependimento"
+    },
+    "scripture": {
+      "en": "Scripture",
+      "ko": "성경",
+      "tl": "Kasulatan",
+      "pt": "Escrituras"
+    },
+    "service": {
+      "en": "Service",
+      "ko": "섬김",
+      "tl": "Paglilingkod",
+      "pt": "Serviço"
+    },
+    "trust": {
+      "en": "Trust",
+      "ko": "신뢰",
+      "tl": "Pagtitiwala",
+      "pt": "Confiança"
+    },
+    "wisdom": {
+      "en": "Wisdom",
+      "ko": "지혜",
+      "tl": "Karunungan",
+      "pt": "Sabedoria"
+    },
+    "work-stress": {
+      "en": "Work stress",
+      "ko": "직장 스트레스",
+      "tl": "Stress sa trabaho",
+      "pt": "Estresse no trabalho"
+    },
+    "discouragement": {
+      "en": "Discouragement",
+      "ko": "낙심",
+      "tl": "Panghihina ng loob",
+      "pt": "Desânimo"
+    },
+    "academic-pressure": {
+      "en": "Academic pressure",
+      "ko": "학업 부담",
+      "tl": "Presyon sa pag-aaral",
+      "pt": "Pressão acadêmica"
+    },
+    "studying": {
+      "en": "Studying",
+      "ko": "공부",
+      "tl": "Pag-aaral",
+      "pt": "Estudos"
+    },
+    "pregnancy": {
+      "en": "Pregnancy",
+      "ko": "임신",
+      "tl": "Pagbubuntis",
+      "pt": "Gravidez"
+    },
+    "parenting": {
+      "en": "Parenting",
+      "ko": "자녀 양육",
+      "tl": "Pagiging magulang",
+      "pt": "Criação de filhos"
+    },
+    "caring-for-children": {
+      "en": "Caring for children",
+      "ko": "아이 돌봄",
+      "tl": "Pag-aalaga ng mga anak",
+      "pt": "Cuidar dos filhos"
+    },
+    "loneliness": {
+      "en": "Loneliness",
+      "ko": "외로움",
+      "tl": "Kalungkutan sa pag-iisa",
+      "pt": "Solidão"
+    },
+    "uncertainty": {
+      "en": "Uncertainty",
+      "ko": "불확실함",
+      "tl": "Kawalang-katiyakan",
+      "pt": "Incerteza"
+    },
+    "workplace-integrity": {
+      "en": "Workplace integrity",
+      "ko": "직장에서의 정직",
+      "tl": "Integridad sa trabaho",
+      "pt": "Integridade no trabalho"
+    },
+    "decision-making": {
+      "en": "Decision-making",
+      "ko": "결정하기",
+      "tl": "Pagpapasya",
+      "pt": "Tomar decisões"
+    },
+    "fatigue": {
+      "en": "Fatigue",
+      "ko": "피로",
+      "tl": "Pagod",
+      "pt": "Cansaço"
+    },
+    "rest": {
+      "en": "Rest",
+      "ko": "쉼",
+      "tl": "Pahinga",
+      "pt": "Descanso"
+    },
+    "distraction": {
+      "en": "Distraction",
+      "ko": "산만함",
+      "tl": "Pagkagambala",
+      "pt": "Distração"
+    },
+    "receiving-feedback": {
+      "en": "Receiving feedback",
+      "ko": "조언 받기",
+      "tl": "Pagtanggap ng puna",
+      "pt": "Receber críticas"
+    },
+    "cheating": {
+      "en": "Cheating",
+      "ko": "부정행위",
+      "tl": "Pandaraya",
+      "pt": "Trapaça"
+    },
+    "caregiving": {
+      "en": "Caregiving",
+      "ko": "간병",
+      "tl": "Pag-aalaga sa may sakit",
+      "pt": "Cuidar de alguém"
+    },
+    "asking-for-help": {
+      "en": "Asking for help",
+      "ko": "도움 요청하기",
+      "tl": "Paghingi ng tulong",
+      "pt": "Pedir ajuda"
+    },
+    "job-search": {
+      "en": "Job search",
+      "ko": "구직",
+      "tl": "Paghahanap ng trabaho",
+      "pt": "Procura de emprego"
+    },
+    "grief": {
+      "en": "Grief",
+      "ko": "슬픔",
+      "tl": "Pagdadalamhati",
+      "pt": "Luto"
+    },
+    "guilt": {
+      "en": "Guilt",
+      "ko": "죄책감",
+      "tl": "Pagkakasala",
+      "pt": "Culpa"
+    },
+    "reconciliation": {
+      "en": "Reconciliation",
+      "ko": "화해",
+      "tl": "Pakikipagkasundo",
+      "pt": "Reconciliação"
+    },
+    "spiritual-habits": {
+      "en": "Spiritual habits",
+      "ko": "영적 습관",
+      "tl": "Mga espirituwal na gawi",
+      "pt": "Hábitos espirituais"
+    },
+    "suffering": {
+      "en": "Suffering",
+      "ko": "고난",
+      "tl": "Pagdurusa",
+      "pt": "Sofrimento"
+    },
+    "discipline": {
+      "en": "Discipline",
+      "ko": "훈련",
+      "tl": "Disiplina",
+      "pt": "Disciplina"
+    },
+    "relationships": {
+      "en": "Relationships",
+      "ko": "관계",
+      "tl": "Mga relasyon",
+      "pt": "Relacionamentos"
+    }
+  }
+}

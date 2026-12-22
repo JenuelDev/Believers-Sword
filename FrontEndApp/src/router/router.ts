@@ -75,10 +75,10 @@ export const routes: Array<RouteRecordRaw> = [
         component: DailyDevotional,
     },
     {
-        // Native games use IPC; browser games use the published content API.
+        // The Bible Journey; Practice inside it is the classic games (IPC on desktop, the content API on web).
         name: 'Games',
         path: '/games',
-        component: () => import('../Views/Games/Games.vue'),
+        component: () => import('../Views/Journey/Journey.vue'),
     },
 ];
 const router = createRouter({

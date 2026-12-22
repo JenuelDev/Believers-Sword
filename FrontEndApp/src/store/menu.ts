@@ -17,8 +17,8 @@ import {
     BookStar24Filled,
     Sparkle24Regular,
     Sparkle24Filled,
-    Games24Regular,
-    Games24Filled,
+    CompassNorthwest24Regular,
+    CompassNorthwest24Filled,
     LeafTwo24Regular,
     LeafTwo24Filled,
 } from '@vicons/fluent';
@@ -64,10 +64,11 @@ export const useMenuStore = defineStore('useMenuStore', () => {
             iconDark: renderNIcon(Sparkle24Filled),
         },
         {
-            label: 'Games',
+            // The Bible Journey, with the classic games kept as its Practice tab.
+            label: 'journeyTabTitle',
             key: '/games',
-            icon: renderNIcon(Games24Regular),
-            iconDark: renderNIcon(Games24Filled),
+            icon: renderNIcon(CompassNorthwest24Regular),
+            iconDark: renderNIcon(CompassNorthwest24Filled),
         },
     ]);
 

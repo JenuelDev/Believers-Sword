@@ -12,6 +12,8 @@ import de from './lang/de';
 import hi from './lang/hi';
 import id from './lang/id';
 import ar from './lang/ar';
+import { journeyMessages } from './journeyMessages';
+import { devotionalCalibrationMessages } from './devotionalCalibrationMessages';
 
 const messages: any = {
     English: en,
@@ -542,7 +544,12 @@ const internationalizations = createI18n({
     fallbackLocale: 'English',
     messages: Object.fromEntries(
         Object.entries(messages).map(([locale, message]) => [
-            locale, { ...(message as object), ...streakMessages[locale] },
+            locale, {
+                ...(message as object),
+                ...streakMessages[locale],
+                ...journeyMessages[locale],
+                ...devotionalCalibrationMessages[locale],
+            },
         ]),
     ),
 });

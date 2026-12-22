@@ -132,6 +132,10 @@ contextBridge.exposeInMainWorld('browserWindow', {
     // Daily Devotional
     getTodayDevotional: (languageCode: string = 'en') => ipcRenderer.invoke('getTodayDevotional', languageCode),
     getDevotionalByDay: (day: number, languageCode: string = 'en') => ipcRenderer.invoke('getDevotionalByDay', day, languageCode),
+    // The calibrated devotional year kept on this computer.
+    getDevotionalPlan: () => ipcRenderer.invoke('getDevotionalPlan'),
+    saveDevotionalPlan: (plan: unknown) => ipcRenderer.invoke('saveDevotionalPlan', plan),
+    clearDevotionalPlan: () => ipcRenderer.invoke('clearDevotionalPlan'),
 
     // Commentaries
     getCommentaryForVerse: (args: string) => ipcRenderer.invoke('getCommentaryForVerse', JSON.parse(args)),

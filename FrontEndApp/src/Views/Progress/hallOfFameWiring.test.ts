@@ -8,17 +8,21 @@ const read = (file: string) => {
 };
 const page = read('./StreakProgress.vue');
 const fame = read('./HallOfFame.vue');
+const section = read('./HallOfFameSection.vue');
+const journey = read('./JourneyHallOfFame.vue');
 const body = (source: string, name: string) =>
     source.match(new RegExp(`(?:async )?function ${name}\\([^)]*\\)(?:: [^{]+)? \\{([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
 const load = body(fame, 'load');
+const journeyLoad = body(journey, 'load');
+const journeySync = body(journey, 'syncFirst');
 const toggle = body(fame, 'toggleHidden');
 
-test('the section menu has a Hall of Fame tab rendering HallOfFame', () => {
-    assert.match(page, /import HallOfFame from '\.\/HallOfFame\.vue';/);
+test('the section menu has a Hall of Fame tab rendering HallOfFameSection', () => {
+    assert.match(page, /import HallOfFameSection from '\.\/HallOfFameSection\.vue';/);
     assert.match(page, /const section = ref<'badges' \| 'missions' \| 'fame'>\('badges'\);/);
     assert.match(page, /<button type="button" :aria-pressed="section === 'fame'" @click="selectSection\('fame'\)">\s*<Trophy24Regular aria-hidden="true" \/>\{\{ t\('hallOfFameTab'\) \}\}/);
-    assert.match(page, /<HallOfFame v-else-if="section === 'fame'" \/>/);
-    assert.ok(page.indexOf('<HallOfFame ') > page.indexOf('v-else-if="route.query.mission"'), 'an open mission wins');
+    assert.match(page, /<HallOfFameSection v-else-if="section === 'fame'" \/>/);
+    assert.ok(page.indexOf('<HallOfFameSection ') > page.indexOf('v-else-if="route.query.mission"'), 'an open mission wins');
 });
 
 test('the save-your-badges notice and the badge shelves stay off the Hall of Fame tab', () => {
@@ -54,4 +58,30 @@ test('a failed refresh keeps the list', () => {
     assert.ok(load.includes('board.value = nextBoard;'), 'replaced on success');
     assert.ok(!recovery.includes('board.value'), 'kept on failure');
     assert.match(fame, /<template v-if="board === null">/);
+});
+
+test('the Hall of Fame tab switches between the Streaks and Journey boards', () => {
+    assert.match(section, /const board = ref<'streaks' \| 'journey'>\('streaks'\);/);
+    assert.match(section, /:aria-pressed="board === 'streaks'"[^>]*>\{\{ t\('journeyFameStreaks'\) \}\}/);
+    assert.match(section, /:aria-pressed="board === 'journey'"[^>]*>\{\{ t\('journeyFameJourney'\) \}\}/);
+    assert.match(section, /<HallOfFame v-if="board === 'streaks'" \/>\s*<JourneyHallOfFame v-else \/>/);
+});
+
+test('JourneyHallOfFame sends pending progress for at most 4 seconds, then loads the board and rank', () => {
+    assert.match(journey, /const SYNC_WAIT_MS = 4000;/);
+    assert.ok(journeySync.indexOf('journey.start()') >= 0 && journeySync.indexOf('journey.start()') < journeySync.indexOf('journey.sync()'), 'starts before syncing');
+    assert.match(journeySync, /Promise\.race\(/);
+    assert.match(journeySync, /\} catch \{/);
+    const synced = journeyLoad.indexOf('await syncFirst()');
+    assert.ok(synced >= 0, 'awaits syncFirst()');
+    assert.ok(journeyLoad.indexOf('fetchFameBoard(chosen)') > synced, 'board after the sync');
+    assert.ok(journeyLoad.indexOf('fetchFameMe(token, chosen)') > synced, 'rank after the sync');
+});
+
+test('JourneyHallOfFame keeps only the newest load and reloads on period or account change', () => {
+    assert.match(journeyLoad, /const id = \+\+loadId;/);
+    assert.match(journeyLoad, /if \(id !== loadId\) return;/);
+    assert.match(journey, /const period = ref<JourneyFamePeriod>\('week'\);/);
+    assert.match(journey, /watch\(\[period, \(\) => auth\.token\], \(\) => \{[\s\S]*?void load\(\);[\s\S]*?\}, \{ immediate: true \}\);/);
+    assert.doesNotMatch(journey, /NSwitch|setHidden/, 'Hide my name stays on the streak board');
 });

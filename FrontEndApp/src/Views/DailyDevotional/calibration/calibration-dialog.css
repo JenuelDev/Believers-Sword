@@ -1,0 +1,28 @@
+.calibration-dialog.n-card {
+    width: min(640px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    border-radius: 18px;
+    overflow: hidden;
+}
+.calibration-dialog .calibrate-shell { display: flex; flex-direction: column; min-height: 360px; max-height: calc(100dvh - 140px); }
+.calibration-dialog .calibrate-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 24px 20px; }
+.calibration-dialog .calibrate-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px 24px; text-align: center; }
+.calibration-dialog .calibrate-muted { color: var(--calibrate-muted); font-size: 13px; line-height: 1.5; margin: 0; }
+.calibration-dialog .calibrate-row { display: flex; gap: 8px; align-items: center; }
+.calibration-dialog .calibrate-problem-icon { font-size: 32px; opacity: .5; }
+.calibration-dialog .calibrate-ready-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--calibrate-tint); color: var(--calibrate-accent); font-size: 32px; }
+.calibration-dialog .calibrate-ready-title { font-size: 20px; font-weight: 700; margin: 4px 0 0; }
+.calibration-dialog .calibrate-counter { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--calibrate-accent); }
+.calibration-dialog .calibrate-progress { display: flex; gap: 6px; margin: 8px 0 18px; }
+.calibration-dialog .calibrate-progress span { flex: 1; height: 4px; border-radius: 2px; background: var(--calibrate-border); transition: background .2s; }
+.calibration-dialog .calibrate-progress span.done { background: var(--calibrate-accent); }
+.calibration-dialog .calibrate-title { font-size: 20px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01em; }
+.calibration-dialog .calibrate-note { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--calibrate-tint); }
+.calibration-dialog .calibrate-note svg { flex-shrink: 0; margin-top: 2px; color: var(--calibrate-accent); }
+.calibration-dialog .calibrate-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.calibration-dialog .calibrate-current { padding: 12px 14px; margin-bottom: 18px; border: 1px solid var(--calibrate-border); border-radius: 12px; font-size: 13px; }
+.calibration-dialog .calibrate-current p { margin: 0 0 6px; }
+.calibration-dialog .calibrate-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--calibrate-accent); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.calibration-dialog .calibrate-link:focus-visible { outline: 2px solid var(--calibrate-accent); outline-offset: 2px; border-radius: 4px; }
+.calibration-dialog .calibrate-error { color: #d03050; margin: 6px 0 0 !important; }
+.calibration-dialog .calibrate-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--calibrate-border); }

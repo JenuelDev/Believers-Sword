@@ -20,7 +20,7 @@ import MilestoneShelf from './MilestoneShelf.vue';
 import { discoverBadges } from './discover';
 import DiscoverShelf from './DiscoverShelf.vue';
 import NewBadgeDialog from './NewBadgeDialog.vue';
-import HallOfFame from './HallOfFame.vue';
+import HallOfFameSection from './HallOfFameSection.vue';
 import type { EarnedBadge } from './badgeInbox';
 import { canCelebrate, snapshotUnseen } from './newBadgeSteps';
 import { useAchievementInboxStore } from '../../store/achievementInboxStore';
@@ -181,7 +181,7 @@ onUnmounted(() => {
                         @badge="badge => selectedBadge = { kind: missionDetail!.kind, badge }" />
                     <p v-else class="achievement-empty-state">{{ t('achievementLoadError') }}</p>
                 </template>
-                <HallOfFame v-else-if="section === 'fame'" />
+                <HallOfFameSection v-else-if="section === 'fame'" />
                 <template v-else-if="section === 'missions'">
                     <h2 class="achievement-section-heading">{{ t('streakMissions') }}</h2>
                     <div class="achievement-mission-grid">

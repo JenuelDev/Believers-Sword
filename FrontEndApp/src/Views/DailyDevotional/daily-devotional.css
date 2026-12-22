@@ -407,3 +407,39 @@
     .devo-steps { margin-bottom: 12px; }
     .devo-bottom { padding-top: 8px; }
 }
+
+/* ---- Calibration ---- */
+.devo-badge-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.devo-calibrate-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.devo-calibrate-btn:hover {
+    background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.devo-calibrate-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.devo-restart.devo-restart-secondary {
+    margin-left: 8px;
+    background: transparent;
+    color: var(--primary-color);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 45%, transparent);
+}
